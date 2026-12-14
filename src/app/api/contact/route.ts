@@ -9,11 +9,6 @@ interface ContactFormData {
   message: string;
 }
 
-// Initialize Resend only if API key is provided
-const resend = process.env.RESEND_API_KEY 
-  ? new Resend(process.env.RESEND_API_KEY)
-  : null;
-
 /**
  * Get client IP address from request headers
  * Supports various proxy configurations (Vercel, Cloudflare, etc.)
@@ -102,13 +97,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Here you would normally send the email using a service like:
-    // - Resend
-    // - SendGrid
-    // - Nodemailer with SMTP
-    // - AWS SES
-    // For now, we'll log it and simulate success
-    
     // Sanitize user input by escaping special characters
     const sanitize = (str: string) => str.replace(/[<>&'"]/g, (char) => {
       const escapeChars: { [key: string]: string } = {
@@ -136,46 +124,33 @@ ${sanitize(message)}
 Sent from Portfolio Contact Form
     `.trim();
 
-    // Send email using Resend
+    const headers = {
+      "X-RateLimit-Limit": "5",
+      "X-RateLimit-Remaining": String(rateLimitResult.remaining ?? 0),
+    };
+    const failure = (status: number) => NextResponse.json(
+      { error: "We could not confirm your message was sent. Please email amammustofa@gmail.com directly." },
+      { status, headers }
+    );
+    const key = process.env.RESEND_API_KEY?.trim();
+    if (!key) return failure(503);
+
     try {
-      if (resend) {
-        await resend.emails.send({
-          from: process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>',
-          to: process.env.CONTACT_EMAIL || 'amammustofa@gmail.com',
-          subject: `Contact Form: ${sanitize(subject)}`,
-          text: emailContent,
-          replyTo: email,
-        });
-        
-        console.log("Email sent successfully via Resend");
-      } else {
-        // Fallback to console logging if no API key is configured
-        console.log("Contact form submission received (no email sent - RESEND_API_KEY not configured):");
-        console.log(emailContent);
-      }
-    } catch (emailError) {
-      // Log email error but don't fail the request
-      console.error("Error sending email:", emailError);
-      console.log("Contact form submission logged (email failed to send):");
-      console.log(emailContent);
+      const resend = new Resend(key);
+      const { data, error } = await resend.emails.send({
+        from: process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>',
+        to: process.env.CONTACT_EMAIL || 'amammustofa@gmail.com',
+        subject: `Contact Form: ${sanitize(subject)}`,
+        text: emailContent,
+        replyTo: email,
+      });
+      if (error || !data?.id) return failure(502);
+    } catch {
+      return failure(502);
     }
 
-    // Return success response
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Your message has been sent successfully! I'll get back to you soon.",
-      },
-      { 
-        status: 200,
-        headers: {
-          "X-RateLimit-Limit": "5",
-          "X-RateLimit-Remaining": String(rateLimitResult.remaining ?? 0),
-        }
-      }
-    );
-  } catch (error) {
-    console.error("Error processing contact form:", error);
+    return NextResponse.json({ success: true }, { headers });
+  } catch {
     return NextResponse.json(
       {
         error: "An error occurred while sending your message. Please try again later.",

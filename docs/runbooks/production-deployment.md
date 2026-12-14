@@ -39,14 +39,11 @@ shape; it must never carry real values.
 
 | Variable | Required | Missing means |
 | --- | --- | --- |
-| `RESEND_API_KEY` | **Yes in production** | Contact submissions are logged, not delivered — silently |
+| `RESEND_API_KEY` | **Yes in production** | The contact form responds 503 and offers direct email |
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical/OG URLs fall back to the production domain |
 | `CONTACT_EMAIL` | No | Falls back to the owner's address |
 | `RESEND_FROM_EMAIL` | No | Falls back to the Resend onboarding sender |
 | `NEXT_PUBLIC_GA_ID` | No | Google Analytics is not injected |
-
-`RESEND_API_KEY` is the one that matters. Without it the site looks completely
-healthy while dropping every contact submission on the floor.
 
 Secrets must never be prefixed `NEXT_PUBLIC_` — that publishes them to every
 visitor's browser.

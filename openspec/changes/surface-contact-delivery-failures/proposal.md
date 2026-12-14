@@ -15,15 +15,9 @@ existing implementation, and is recorded as a note on that spec.
 
 ## What Changes
 
-- The API distinguishes "accepted and delivered" from "accepted but not
-  delivered", and no longer reports success for the latter.
-- A delivery failure responds `502` with a generic message that tells the
-  visitor the message could not be sent and offers the direct email address as a
-  fallback.
-- The unconfigured-provider path is unchanged: with no `RESEND_API_KEY` the
-  submission is logged and reported as success, because that is a deliberate
-  local-development affordance rather than a failure.
-- The contact form surfaces the distinct failure state to the visitor.
+- The API confirms success only when the provider accepts the message and returns an ID.
+- A provider failure returns 502. Missing configuration returns 503.
+- Neither path logs the submission. Both locales offer the public contact email and preserve the draft.
 
 ## Impact
 

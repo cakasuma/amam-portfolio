@@ -2,10 +2,7 @@
 
 ## Purpose
 
-Visitors need a way to reach the site owner without exposing an email address to
-scrapers. The form posts to a server route that validates the submission,
-rate-limits by client IP, and delivers the message by email — degrading to
-server-side logging rather than failing when email is not configured.
+Visitors can contact the owner through a validated, rate-limited email form.
 
 ## Requirements
 
@@ -93,33 +90,22 @@ email.
 
 ### Requirement: Email delivery with graceful degradation
 
-The API SHALL deliver accepted submissions by email when `RESEND_API_KEY` is
-configured, and SHALL log them server-side when it is not.
+The API SHALL report success only on provider acceptance and SHALL keep submissions out of application logs.
 
-#### Scenario: Resend configured
+#### Scenario: Provider acceptance
 
-- **GIVEN** `RESEND_API_KEY` is set
-- **WHEN** a valid submission is accepted
-- **THEN** an email is sent to `CONTACT_EMAIL`
-- **AND** the API responds `200` with `success: true`
+- **WHEN** the provider returns a message ID without an error
+- **THEN** the API responds `200` with `success: true`
 
-#### Scenario: Resend not configured
+#### Scenario: Provider failure
 
-- **GIVEN** `RESEND_API_KEY` is unset
-- **WHEN** a valid submission is accepted
-- **THEN** the submission is written to the server log
-- **AND** the API still responds `200` so the visitor sees a confirmation
+- **WHEN** the provider returns an error, throws, or omits the message ID
+- **THEN** the API responds `502` with generic direct-email guidance and rate-limit headers
 
-#### Scenario: Delivery failure
+#### Scenario: Missing configuration
 
-- **GIVEN** `RESEND_API_KEY` is set
-- **WHEN** the email provider returns an error
-- **THEN** the submission is written to the server log
-- **AND** the API responds `200` with `success: true`
-
-> Note: reporting success to the visitor on a delivery failure is the current
-> behaviour, not a desired one. Tracked by the
-> `surface-contact-delivery-failures` change.
+- **WHEN** the API key is absent
+- **THEN** the API responds `503` with direct-email guidance and rate-limit headers
 
 ### Requirement: Generic server errors
 
@@ -134,7 +120,8 @@ when it cannot process a request at all.
 
 ### Requirement: Submission feedback
 
-The contact page SHALL tell the visitor whether their message was sent.
+The contact page SHALL tell the visitor whether their message was sent, and
+SHALL distinguish a delivery failure from a rate limit.
 
 #### Scenario: Successful send
 
@@ -145,3 +132,9 @@ The contact page SHALL tell the visitor whether their message was sent.
 
 - **WHEN** the API responds `429`
 - **THEN** an error notification tells the visitor to try again later
+
+#### Scenario: Failed delivery
+
+- **WHEN** the API responds `502` or `503`
+- **THEN** an error notification tells the visitor the message could not be sent
+- **AND** offers the direct email address as an alternative

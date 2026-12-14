@@ -32,6 +32,7 @@
     "sending": "Mengirim...",
     "success": "Terima kasih sudah menghubungi! Pesan Anda sangat berarti bagi saya. Saya akan segera membalas—biasanya dalam 24 jam.",
     "error": "Terjadi kesalahan. Silakan coba lagi nanti.",
+    "delivery-failure": "Pengiriman pesan Anda belum dapat dikonfirmasi. Silakan kirim email langsung ke amammustofa@gmail.com.",
     "rate-limit": "Terlalu banyak permintaan. Silakan tunggu beberapa menit sebelum mencoba lagi.",
     "errors": {
       "name-required": "Nama wajib diisi",

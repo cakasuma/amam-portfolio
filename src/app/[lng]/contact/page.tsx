@@ -39,6 +39,7 @@ export default async function Contact({ params }: ContactProps) {
     submit: t("form.submit") || "Send Message",
     success: t("form.success") || "Message sent successfully!",
     error: t("form.error") || "An error occurred. Please try again later.",
+    deliveryFailure: t("form.delivery-failure"),
     rateLimit: t("form.rate-limit") || "Too many requests. Please try again later.",
     errors: {
       nameRequired: t("form.errors.name-required") || "Name is required",

@@ -17,6 +17,7 @@ interface FormLabels {
   submit: string;
   success: string;
   error: string;
+  deliveryFailure: string;
   rateLimit: string;
   errors: {
     nameRequired: string;
@@ -93,16 +94,18 @@ export function ContactForm({ labels }: { labels: FormLabels }) {
 
       const data = await response.json();
 
-      if (response.ok) {
+      if (response.ok && data.success === true) {
         setSnackbar({
           isOpen: true,
           type: "success",
-          message: data.message || labels.success,
+          message: labels.success,
         });
         setFormData({ name: "", email: "", subject: "", message: "" });
         setFormErrors({});
       } else if (response.status === 429) {
         setSnackbar({ isOpen: true, type: "error", message: labels.rateLimit });
+      } else if (response.status === 502 || response.status === 503) {
+        setSnackbar({ isOpen: true, type: "error", message: labels.deliveryFailure });
       } else {
         setSnackbar({
           isOpen: true,
@@ -110,9 +113,8 @@ export function ContactForm({ labels }: { labels: FormLabels }) {
           message: data.error || labels.error,
         });
       }
-    } catch (err) {
-      console.error("Form submission error:", err);
-      setSnackbar({ isOpen: true, type: "error", message: labels.error });
+    } catch {
+      setSnackbar({ isOpen: true, type: "error", message: labels.deliveryFailure });
     } finally {
       setIsSubmitting(false);
     }

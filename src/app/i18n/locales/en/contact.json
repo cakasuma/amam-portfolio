@@ -32,6 +32,7 @@
     "sending": "Sending...",
     "success": "Thank you for reaching out! Your message means a lot to me. I'll get back to you as soon as possible—usually within 24 hours.",
     "error": "An error occurred. Please try again later.",
+    "delivery-failure": "We couldn’t confirm your message was sent. Please email amammustofa@gmail.com directly.",
     "rate-limit": "Too many requests. Please wait a few minutes before trying again.",
     "errors": {
       "name-required": "Name is required",

@@ -4,32 +4,22 @@
 
 ### Requirement: Email delivery with graceful degradation
 
-The API SHALL deliver accepted submissions by email when `RESEND_API_KEY` is
-configured, SHALL log them server-side when it is not, and SHALL report a
-delivery failure to the visitor rather than reporting success.
+The API SHALL report success only on provider acceptance and SHALL keep submissions out of application logs.
 
-#### Scenario: Resend configured
+#### Scenario: Provider acceptance
 
-- **GIVEN** `RESEND_API_KEY` is set
-- **WHEN** a valid submission is accepted
-- **THEN** an email is sent to `CONTACT_EMAIL`
-- **AND** the API responds `200` with `success: true`
+- **WHEN** the provider returns a message ID without an error
+- **THEN** the API responds `200` with `success: true`
 
-#### Scenario: Resend not configured
+#### Scenario: Provider failure
 
-- **GIVEN** `RESEND_API_KEY` is unset
-- **WHEN** a valid submission is accepted
-- **THEN** the submission is written to the server log
-- **AND** the API responds `200` so the visitor sees a confirmation
+- **WHEN** the provider returns an error, throws, or omits the message ID
+- **THEN** the API responds `502` with generic direct-email guidance and rate-limit headers
 
-#### Scenario: Delivery failure
+#### Scenario: Missing configuration
 
-- **GIVEN** `RESEND_API_KEY` is set
-- **WHEN** the email provider returns an error
-- **THEN** the submission is written to the server log
-- **AND** the API responds `502` with a generic message naming no provider
-  internals
-- **AND** the response still carries the caller's rate-limit headers
+- **WHEN** the API key is absent
+- **THEN** the API responds `503` with direct-email guidance and rate-limit headers
 
 ### Requirement: Submission feedback
 
@@ -48,6 +38,6 @@ SHALL distinguish a delivery failure from a rate limit.
 
 #### Scenario: Failed delivery
 
-- **WHEN** the API responds `502`
+- **WHEN** the API responds `502` or `503`
 - **THEN** an error notification tells the visitor the message could not be sent
 - **AND** offers the direct email address as an alternative

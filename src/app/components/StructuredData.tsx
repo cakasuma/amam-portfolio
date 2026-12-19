@@ -8,8 +8,8 @@ export function StructuredData({ lng }: StructuredDataProps) {
     "@type": "Person",
     name: "Mustofa Amami",
     alternateName: "Mustofa Ghaleb Amami",
-    url: `https://mustofaamami.dev/${lng}`,
-    image: "https://mustofaamami.dev/image-amam.png",
+    url: `https://www.amammustofa.com/${lng}`,
+    image: "https://www.amammustofa.com/image-amam.png",
     jobTitle: "Full-Stack Developer",
     worksFor: {
       "@type": "Organization",
@@ -41,7 +41,7 @@ export function StructuredData({ lng }: StructuredDataProps) {
     "@type": "WebSite",
     name: "Mustofa Amami Portfolio",
     alternateName: "MA Portfolio",
-    url: "https://mustofaamami.dev",
+    url: "https://www.amammustofa.com",
     description:
       "Professional portfolio of Mustofa Amami, a passionate full-stack developer specializing in React, Next.js, and modern web technologies.",
     author: {
@@ -57,8 +57,8 @@ export function StructuredData({ lng }: StructuredDataProps) {
     mainEntity: {
       "@type": "Person",
       name: "Mustofa Amami",
-      url: `https://mustofaamami.dev/${lng}`,
-      image: "https://mustofaamami.dev/image-amam.png",
+      url: `https://www.amammustofa.com/${lng}`,
+      image: "https://www.amammustofa.com/image-amam.png",
     },
     breadcrumb: {
       "@type": "BreadcrumbList",
@@ -67,7 +67,7 @@ export function StructuredData({ lng }: StructuredDataProps) {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: `https://mustofaamami.dev/${lng}`,
+          item: `https://www.amammustofa.com/${lng}`,
         },
       ],
     },

@@ -24,7 +24,7 @@ export async function Footer({ lng }: FooterProps) {
 
           <div className="flex flex-wrap items-center justify-center gap-6">
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/mustofa-ghaleb-amami"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted hover:text-primary transition-colors"
@@ -32,7 +32,7 @@ export async function Footer({ lng }: FooterProps) {
               LinkedIn
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/cakasuma"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted hover:text-primary transition-colors"
@@ -40,7 +40,7 @@ export async function Footer({ lng }: FooterProps) {
               GitHub
             </a>
             <a
-              href="https://twitter.com"
+              href="https://x.com/cakasuma"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted hover:text-primary transition-colors"

@@ -35,16 +35,19 @@ so nobody re-opens them:
 - Portfolio entries carry real demo and repository URLs, or explicit `null`.
 - Project images are real SVGs under `public/projects/`, not `/file.svg`.
 - Privacy and terms pages exist.
+- Footer LinkedIn, GitHub and X links point at profiles, not the sites' home pages.
+- The domain is `amammustofa.com` everywhere (`www.amammustofa.com` for absolute URLs); the old `mustofaamami.dev` references are gone.
 
 ## Open
 
 ### Social handle is inconsistent across the site
 
-Four places disagree about the X/Twitter identity:
+Five places disagree about the X/Twitter identity:
 
 | Location | Value |
 | --- | --- |
 | `src/app/[lng]/page.tsx` | `https://x.com/cakasuma` |
+| `src/app/components/Footer.tsx` | `https://x.com/cakasuma` |
 | `src/app/components/StructuredData.tsx` | `https://x.com/cakasuma` |
 | `src/app/[lng]/contact/page.tsx` | `https://twitter.com/mustofaamami` |
 | `src/app/[lng]/layout.tsx` | `creator: "@mustofaamami"` |
@@ -53,18 +56,6 @@ Four places disagree about the X/Twitter identity:
 `mustofaamami` references are wrong — but this is the owner's call, not an
 inference to act on. Structured data `sameAs` links that resolve to the wrong
 profile actively harm search identity, so it is worth settling.
-
-### Footer links to twitter.com with no profile
-
-`src/app/components/Footer.tsx` links to `https://twitter.com` — the site root,
-not a profile. Whatever handle is chosen above should replace it.
-
-### Domain is hardcoded in several places
-
-`https://mustofaamami.dev` appears literally in `StructuredData.tsx`,
-`public/sitemap.xml` and `public/robots.txt`, while `layout.tsx` correctly reads
-`NEXT_PUBLIC_SITE_URL` with that domain as its fallback. On a preview or
-alternative domain, the hardcoded copies will be wrong.
 
 ### Google Site Verification
 

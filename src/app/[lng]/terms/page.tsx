@@ -7,7 +7,7 @@ interface TermsPageProps {
 
 export const metadata: Metadata = {
   title: "Terms and Conditions",
-  description: "Terms and Conditions for using mustofaamami.dev.",
+  description: "Terms and Conditions for using amammustofa.com.",
 };
 
 export default async function TermsPage({ params }: TermsPageProps) {

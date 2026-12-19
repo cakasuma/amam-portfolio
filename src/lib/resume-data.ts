@@ -14,11 +14,12 @@ export interface ExperienceEntry {
 
 export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
   { key: "job1", accent: "secondary" },
-  { key: "job2", accent: "info" },
+  { key: "job2", accent: "secondary" },
   { key: "job3", accent: "info" },
-  { key: "job4", accent: "warning" },
+  { key: "job4", accent: "info" },
   { key: "job5", accent: "warning" },
-  { key: "job6", accent: "success" },
+  { key: "job6", accent: "warning" },
+  { key: "job7", accent: "success" },
 ];
 
 export const HIGHLIGHT_KEYS = ["stat1", "stat2", "stat3", "stat4"];

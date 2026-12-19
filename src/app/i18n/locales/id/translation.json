@@ -5,8 +5,8 @@
   "email": "amammustofa@gmail.com",
   "phone": "+60 10-844 4970",
   "birthday": "Lahir: 1 Januari 1990",
-  "role": "Tech Lead Fullstack & Pengajar Software Engineering",
-  "hero-description": "Sebagai Tech Team Lead di Deriv, saya mengubah ide menjadi platform web dan mobile yang digunakan jutaan orang. Di RevoU, saya berkesempatan membimbing generasi engineer masa depan, berbagi pengalaman dan pembelajaran praktis dari bertahun-tahun berkarier di industri teknologi. Setiap baris kode yang saya tulis didorong oleh tekad untuk menciptakan pengalaman yang canggih sekaligus mudah digunakan.",
+  "role": "Mobile App Tech Team Lead & Fullstack Engineer",
+  "hero-description": "Sebagai Mobile App Tech Team Lead di Deriv, saya mengubah ide menjadi platform web dan mobile yang digunakan jutaan orang. Di RevoU, saya pernah berkesempatan membimbing generasi engineer masa depan, berbagi pengalaman dan pembelajaran praktis dari bertahun-tahun berkarier di industri teknologi. Setiap baris kode yang saya tulis didorong oleh tekad untuk menciptakan pengalaman yang canggih sekaligus mudah digunakan.",
   "scroll-cue": "Scroll untuk lanjut membaca",
   "location": "Kuala Lumpur, Malaysia",
   "contact-info": {
@@ -23,7 +23,7 @@
   },
   "about": {
     "title": "Tentang Saya",
-    "content": "Teknologi bukan hanya soal kode—ini tentang memecahkan masalah nyata dan memberikan dampak yang bermakna. Sebagai Tech Team Lead di Deriv dan Pengajar Software Engineering di RevoU, saya menggabungkan keahlian teknis dengan pemahaman mendalam tentang kebutuhan pengguna yang sebenarnya. Dengan pengalaman di JavaScript, TypeScript, React, Next.js, dan Node.js, saya berkesempatan memimpin tim dan membimbing para developer dalam perjalanan mereka menjadi engineer yang handal. Saya percaya, keajaiban terjadi ketika kreativitas, empati, dan kemampuan teknis bersatu.",
+    "content": "Teknologi bukan hanya soal kode—ini tentang memecahkan masalah nyata dan memberikan dampak yang bermakna. Sebagai Mobile App Tech Team Lead di Deriv, dan sebelumnya Pengajar Software Engineering di RevoU, saya menggabungkan keahlian teknis dengan pemahaman mendalam tentang kebutuhan pengguna yang sebenarnya. Dengan pengalaman di JavaScript, TypeScript, React, Next.js, dan Node.js, saya berkesempatan memimpin tim dan membimbing para developer dalam perjalanan mereka menjadi engineer yang handal. Saya percaya, keajaiban terjadi ketika kreativitas, empati, dan kemampuan teknis bersatu.",
     "learning": "Belajar tidak pernah berhenti! Saya terus mengeksplorasi teknologi baru—Kotlin, Flutter, Swift, Go, Python—sambil mengikuti perkembangan terkini di industri teknologi."
   },
   "what-i-do": {

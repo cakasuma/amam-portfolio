@@ -10,7 +10,7 @@ few days rather than within hours.
 
 ## Scope
 
-In scope: this repository and the deployed site at `mustofaamami.dev`.
+In scope: this repository and the deployed site at `amammustofa.com`.
 
 Out of scope: the third-party services the site depends on (Vercel, Resend,
 Dev.to, Google Analytics) — report those to their own programmes. Findings that
@@ -27,7 +27,7 @@ contact endpoint sends real email.
 - **Rate limiting** keeps client IPs in memory transiently, to count requests.
   This is not persisted.
 - **Analytics** (Vercel, and Google Analytics when configured) collect usage
-  data as described in [the privacy policy](https://mustofaamami.dev/en/privacy).
+  data as described in [the privacy policy](https://www.amammustofa.com/en/privacy).
 
 ## Measures in place
 

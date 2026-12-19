@@ -4,7 +4,7 @@ Personal portfolio of **Mustofa Ghaleb Amami** — a bilingual (English /
 Indonesian) Next.js site with a résumé, project portfolio, aggregated writing,
 and a working contact form.
 
-Live at [mustofaamami.dev](https://mustofaamami.dev).
+Live at [amammustofa.com](https://www.amammustofa.com).
 
 ## Features
 

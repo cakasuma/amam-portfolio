@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     "Kuala Lumpur",
     "Malaysia",
   ],
-  authors: [{ name: "Mustofa Amami", url: "https://mustofaamami.dev" }],
+  authors: [{ name: "Mustofa Amami", url: "https://www.amammustofa.com" }],
   creator: "Mustofa Amami",
   publisher: "Mustofa Amami",
   formatDetection: {
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://mustofaamami.dev"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.amammustofa.com"
   ),
   alternates: {
     canonical: "/",

@@ -8,7 +8,7 @@ interface PrivacyPageProps {
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy Policy for mustofaamami.dev, including analytics and advertising data practices.",
+    "Privacy Policy for amammustofa.com, including analytics and advertising data practices.",
 };
 
 export default async function PrivacyPage({ params }: PrivacyPageProps) {

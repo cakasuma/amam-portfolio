@@ -46,9 +46,20 @@
   "experience": {
     "title": "Pengalaman Kerja",
     "job1": {
+      "title": "Tech Team Lead",
+      "company": "Deriv",
+      "period": "November 2026 - Sekarang",
+      "bullets": [
+        "Memimpin tim engineering di balik Deriv Trader's Hub, platform utama Deriv dan dashboard trader yang terhubung ke berbagai produk Deriv.",
+        "Menghadirkan AI-driven development lifecycle (AI-DLC) ke dalam cara kerja tim.",
+        "Menggunakan AI untuk memastikan kualitas produk di seluruh Trader's Hub.",
+        "Bekerja di seluruh web, mobile, backend, autentikasi, dan database."
+      ]
+    },
+    "job2": {
       "title": "Mobile App Tech Team Lead",
       "company": "Deriv",
-      "period": "Juli 2025 - Sekarang",
+      "period": "Juli 2025 - November 2026",
       "bullets": [
         "Memimpin tim berisi 6 engineer termasuk 2 tech lead, serta menetapkan arah teknis codebase mobile: arsitektur, standar kode, dan tooling.",
         "Membangun dan meluncurkan aplikasi mobile Deriv dari nol hingga 500K+ instalasi dan 50K pengguna aktif.",
@@ -58,7 +69,7 @@
         "Membangun dashboard engineering dan produk yang memberi stakeholder visibilitas real-time atas delivery, kesehatan deployment, dan metrik pengguna."
       ]
     },
-    "job2": {
+    "job3": {
       "title": "Client Apps Tech Team Lead",
       "company": "Deriv",
       "period": "Juli 2024 - Juli 2025",
@@ -73,7 +84,7 @@
         "Memindahkan tool dan alur kerja internal ke platform low-code OutSystems dan AI, mempercepat delivery."
       ]
     },
-    "job3": {
+    "job4": {
       "title": "Mobile Core Team Lead",
       "company": "MoneyLion",
       "period": "Agustus 2023 - Juli 2024",
@@ -84,7 +95,7 @@
         "Mengelola pipeline rilis dan deployment iOS serta Android secara menyeluruh."
       ]
     },
-    "job4": {
+    "job5": {
       "title": "Senior Mobile Engineer",
       "company": "MoneyLion",
       "period": "Oktober 2021 - Agustus 2023",
@@ -93,7 +104,7 @@
         "Berkolaborasi erat dengan product manager, backend engineer, dan QA untuk menjaga keandalan alur pembayaran dalam skala besar."
       ]
     },
-    "job5": {
+    "job6": {
       "title": "Lead Frontend Developer",
       "company": "Deriv (sebelumnya Binary.com)",
       "period": "Desember 2020 - Oktober 2021",
@@ -102,7 +113,7 @@
         "Menetapkan arsitektur frontend dan praktik review di seluruh platform trading, membimbing engineer untuk mengambil tanggung jawab lebih besar."
       ]
     },
-    "job6": {
+    "job7": {
       "title": "Senior Frontend Developer",
       "company": "Deriv (sebelumnya Binary.com)",
       "period": "Oktober 2018 - Desember 2020",
@@ -112,7 +123,7 @@
         "Mengembangkan landing page produk Deriv.com dengan Gatsby, serta mengintegrasikan platform dengan perkakas marketing dan analitik."
       ]
     },
-    "job7": {
+    "job8": {
       "title": "Pengajar Software Engineering",
       "company": "RevoU",
       "period": "September 2023 - September 2024",

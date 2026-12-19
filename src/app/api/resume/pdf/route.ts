@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
 
   const data: ResumePdfData = {
     name: tCommon("name") || "Mustofa Ghaleb Amami",
-    role: tCommon("role") || "Mobile App Tech Team Lead & Fullstack Engineer",
+    role: tCommon("role") || "Tech Team Lead & Fullstack Engineer",
     email: tCommon("email") || "amammustofa@gmail.com",
     phone: tCommon("phone") || "+60 10-844 4970",
     location: tCommon("location") || "Kuala Lumpur, Malaysia",

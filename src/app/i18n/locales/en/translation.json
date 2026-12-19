@@ -5,8 +5,8 @@
   "email": "amammustofa@gmail.com",
   "phone": "+60 10-844 4970",
   "birthday": "Born: January 1, 1990",
-  "role": "Mobile App Tech Team Lead & Fullstack Engineer",
-  "hero-description": "As Mobile App Tech Team Lead at Deriv, I transform ideas into robust web and mobile platforms that empower millions of users. I've also had the honor of guiding the next generation of engineers at RevoU, sharing the passion and practical wisdom gained from years in the tech industry. Every line of code I write is driven by a commitment to creating experiences that are both powerful and delightful.",
+  "role": "Tech Team Lead & Fullstack Engineer",
+  "hero-description": "As Tech Team Lead at Deriv, I transform ideas into robust web and mobile platforms that empower millions of users. I've also had the honor of guiding the next generation of engineers at RevoU, sharing the passion and practical wisdom gained from years in the tech industry. Every line of code I write is driven by a commitment to creating experiences that are both powerful and delightful.",
   "scroll-cue": "Scroll to read on",
   "location": "Kuala Lumpur, Malaysia",
   "contact-info": {
@@ -23,7 +23,7 @@
   },
   "about": {
     "title": "About Me",
-    "content": "Technology is more than just code—it's about solving real problems and making a meaningful impact. As Mobile App Tech Team Lead at Deriv, and before that a Software Engineering Lecturer at RevoU, I bring together technical excellence and a deep understanding of what users truly need. With expertise spanning JavaScript, TypeScript, React, Next.js, and Node.js, I've had the privilege of leading teams and mentoring passionate developers on their journey to becoming great engineers. I believe the magic happens when creativity, empathy, and technical skill converge.",
+    "content": "Technology is more than just code—it's about solving real problems and making a meaningful impact. As Tech Team Lead at Deriv, and before that a Software Engineering Lecturer at RevoU, I bring together technical excellence and a deep understanding of what users truly need. With expertise spanning JavaScript, TypeScript, React, Next.js, and Node.js, I've had the privilege of leading teams and mentoring passionate developers on their journey to becoming great engineers. I believe the magic happens when creativity, empathy, and technical skill converge.",
     "learning": "The learning never stops! I'm constantly exploring new horizons—Kotlin, Flutter, Swift, Go, Python—while staying connected to the ever-evolving landscape of our industry."
   },
   "what-i-do": {

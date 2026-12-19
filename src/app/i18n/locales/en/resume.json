@@ -46,11 +46,22 @@
   "experience": {
     "title": "Work Experience",
     "job1": {
+      "title": "Tech Team Lead",
+      "company": "Deriv",
+      "period": "November 2026 - Present",
+      "bullets": [
+        "Lead the engineering team behind Deriv Trader's Hub, the main Deriv platform and trader dashboard that connects to Deriv's products.",
+        "Brought an AI-driven development lifecycle (AI-DLC) into the team's way of working.",
+        "Use AI to ensure product quality across Trader's Hub.",
+        "Work across web, mobile, backend, authentication and databases."
+      ]
+    },
+    "job2": {
       "title": "Mobile App Tech Team Lead",
       "company": "Deriv",
-      "period": "July 2025 - Present",
+      "period": "July 2025 - November 2026",
       "bullets": [
-        "Lead a team of 6 engineers including 2 tech leads, setting technical direction for the mobile codebase: architecture, code standards, and tooling.",
+        "Led a team of 6 engineers including 2 tech leads, setting technical direction for the mobile codebase: architecture, code standards, and tooling.",
         "Built and launched Deriv's mobile app from scratch, taking it from zero to 500K+ installs and 50K active users.",
         "Own App Store and Google Play releases end to end, from submission reviews and rejection fixes to compliance requirements.",
         "Work with Compliance, Product, and Marketing on app store optimisation: metadata, keywords, screenshots, and store listings.",
@@ -58,7 +69,7 @@
         "Built engineering and product dashboards that give stakeholders real-time visibility into delivery, deployment health, and user metrics."
       ]
     },
-    "job2": {
+    "job3": {
       "title": "Client Apps Tech Team Lead",
       "company": "Deriv",
       "period": "July 2024 - July 2025",
@@ -73,7 +84,7 @@
         "Moved internal tools and workflows to OutSystems low-code and AI platforms, speeding up delivery."
       ]
     },
-    "job3": {
+    "job4": {
       "title": "Mobile Core Team Lead",
       "company": "MoneyLion",
       "period": "August 2023 - July 2024",
@@ -84,7 +95,7 @@
         "Owned iOS and Android release and deployment pipelines end to end."
       ]
     },
-    "job4": {
+    "job5": {
       "title": "Senior Mobile Engineer",
       "company": "MoneyLion",
       "period": "October 2021 - August 2023",
@@ -93,7 +104,7 @@
         "Partnered closely with product managers, backend engineers, and QA to keep payment flows reliable at scale."
       ]
     },
-    "job5": {
+    "job6": {
       "title": "Lead Frontend Developer",
       "company": "Deriv (formerly Binary.com)",
       "period": "December 2020 - October 2021",
@@ -102,7 +113,7 @@
         "Set frontend architecture and review practice across the trading platform, mentoring engineers into greater ownership."
       ]
     },
-    "job6": {
+    "job7": {
       "title": "Senior Frontend Developer",
       "company": "Deriv (formerly Binary.com)",
       "period": "October 2018 - December 2020",
@@ -112,7 +123,7 @@
         "Developed the Deriv.com product landing page with Gatsby, and integrated the platform with marketing and analytics tooling."
       ]
     },
-    "job7": {
+    "job8": {
       "title": "Software Engineering Lecturer",
       "company": "RevoU",
       "period": "September 2023 - September 2024",

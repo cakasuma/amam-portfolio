@@ -13,7 +13,7 @@
   },
   "summary": {
     "title": "Profile",
-    "content": "Full-stack engineering leader with 8+ years building and scaling web and mobile products in regulated fintech, from trading platforms at Deriv to consumer payments at MoneyLion, serving millions of users worldwide. I lead a team of 6 engineers including 2 tech leads, built Deriv's mobile app from scratch to 500K+ installs and 50K daily active users, and shipped the DWallet programme to production as TradersHub. I bring AI into how teams ship, from AI-assisted KYC to AI workflow automation across the engineering lifecycle. My work sits where engineering meets trust: OAuth2 and passkeys, KYC and identity verification, disaster recovery, and the automation that catches problems before customers do. I also teach, having coached 250+ students into their first engineering roles."
+    "content": "Full-stack engineering leader with 8+ years building and scaling web and mobile products in regulated fintech, from trading platforms at Deriv to consumer payments at MoneyLion, serving millions of users worldwide. I lead a team of 6 engineers including 2 tech leads, built Deriv's mobile app from scratch to 500K+ installs and 50K active users, and shipped the DWallet programme to production as TradersHub. I bring AI into how teams ship, from AI-assisted KYC to AI workflow automation across the engineering lifecycle. My work sits where engineering meets trust: OAuth2 and passkeys, KYC and identity verification, disaster recovery, and the automation that catches problems before customers do. I also teach, having coached 250+ students into their first engineering roles."
   },
   "highlights": {
     "title": "Highlights",
@@ -23,7 +23,7 @@
     },
     "stat2": {
       "value": "50K",
-      "label": "Daily active users"
+      "label": "Active users"
     },
     "stat3": {
       "value": "7",
@@ -51,7 +51,7 @@
       "period": "July 2025 - Present",
       "bullets": [
         "Lead a team of 6 engineers including 2 tech leads, setting technical direction for the mobile codebase: architecture, code standards, and tooling.",
-        "Built and launched Deriv's mobile app from scratch, taking it from zero to 500K+ installs and 50K daily active users.",
+        "Built and launched Deriv's mobile app from scratch, taking it from zero to 500K+ installs and 50K active users.",
         "Own App Store and Google Play releases end to end, from submission reviews and rejection fixes to compliance requirements.",
         "Work with Compliance, Product, and Marketing on app store optimisation: metadata, keywords, screenshots, and store listings.",
         "Brought AI workflow automation and prompt debugging into the team's development process.",

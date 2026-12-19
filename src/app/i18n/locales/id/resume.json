@@ -13,7 +13,7 @@
   },
   "summary": {
     "title": "Profil",
-    "content": "Pemimpin engineering fullstack dengan 8+ tahun pengalaman membangun dan menskalakan produk web dan mobile di fintech teregulasi, dari platform trading di Deriv hingga pembayaran konsumen di MoneyLion, melayani jutaan pengguna. Saya memimpin tim berisi 6 engineer termasuk 2 tech lead, membangun aplikasi mobile Deriv dari nol hingga 500K+ instalasi dan 50K pengguna aktif harian, serta merilis program DWallet ke produksi sebagai TradersHub. Saya membawa AI ke cara tim bekerja, dari KYC berbasis AI hingga otomasi alur kerja AI di seluruh siklus engineering. Fokus saya di titik temu engineering dan kepercayaan: OAuth2 dan passkey, KYC, disaster recovery, dan otomasi yang menangkap masalah sebelum sampai ke pengguna. Saya juga membimbing 250+ mahasiswa menuju peran engineering pertama mereka."
+    "content": "Pemimpin engineering fullstack dengan 8+ tahun pengalaman membangun dan menskalakan produk web dan mobile di fintech teregulasi, dari platform trading di Deriv hingga pembayaran konsumen di MoneyLion, melayani jutaan pengguna. Saya memimpin tim berisi 6 engineer termasuk 2 tech lead, membangun aplikasi mobile Deriv dari nol hingga 500K+ instalasi dan 50K pengguna aktif, serta merilis program DWallet ke produksi sebagai TradersHub. Saya membawa AI ke cara tim bekerja, dari KYC berbasis AI hingga otomasi alur kerja AI di seluruh siklus engineering. Fokus saya di titik temu engineering dan kepercayaan: OAuth2 dan passkey, KYC, disaster recovery, dan otomasi yang menangkap masalah sebelum sampai ke pengguna. Saya juga membimbing 250+ mahasiswa menuju peran engineering pertama mereka."
   },
   "highlights": {
     "title": "Sorotan",
@@ -23,7 +23,7 @@
     },
     "stat2": {
       "value": "50K",
-      "label": "Pengguna aktif harian"
+      "label": "Pengguna aktif"
     },
     "stat3": {
       "value": "7",
@@ -51,7 +51,7 @@
       "period": "Juli 2025 - Sekarang",
       "bullets": [
         "Memimpin tim berisi 6 engineer termasuk 2 tech lead, serta menetapkan arah teknis codebase mobile: arsitektur, standar kode, dan tooling.",
-        "Membangun dan meluncurkan aplikasi mobile Deriv dari nol hingga 500K+ instalasi dan 50K pengguna aktif harian.",
+        "Membangun dan meluncurkan aplikasi mobile Deriv dari nol hingga 500K+ instalasi dan 50K pengguna aktif.",
         "Mengelola rilis App Store dan Google Play secara menyeluruh, dari review pengajuan dan perbaikan penolakan hingga persyaratan kepatuhan.",
         "Bekerja sama dengan tim Compliance, Product, dan Marketing untuk optimasi app store: metadata, kata kunci, tangkapan layar, dan listing toko.",
         "Menghadirkan otomasi alur kerja AI dan debugging prompt ke dalam proses pengembangan tim.",

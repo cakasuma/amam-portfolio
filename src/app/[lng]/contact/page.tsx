@@ -166,11 +166,11 @@ export default async function Contact({ params }: ContactProps) {
                     <FaGithub className="text-secondary group-hover:scale-110 transition-transform duration-200" />
                   </a>
                   <a
-                    href="https://twitter.com/mustofaamami"
+                    href="https://x.com/cakasuma"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center hover:bg-sky-500/20 transition-all duration-200 border border-sky-500/20 hover:border-sky-500/40 group"
-                    aria-label="Visit Twitter profile"
+                    aria-label="Visit X profile"
                   >
                     <FaTwitter className="text-sky-500 group-hover:scale-110 transition-transform duration-200" />
                   </a>

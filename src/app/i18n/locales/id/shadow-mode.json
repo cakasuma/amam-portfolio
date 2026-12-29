@@ -52,12 +52,12 @@
     "intro": "Supaya shadow mode masuk akal, ada baiknya lihat jalurnya dari awal sampai akhir. Setiap pesan melewati langkah yang sama:",
     "steps": [
       {
-        "title": "Pesan WhatsApp masuk",
+        "title": "Pesan masuk",
         "detail": "Seseorang mengirim pesan ke saya. Pesan itu mampir dulu ke Cloudflare Worker."
       },
       {
         "title": "Worker mengecek siapa pengirimnya",
-        "detail": "Apakah pesan ini benar-benar dari WhatsApp? Apakah pengirimnya ada di daftar nomor yang diizinkan? Kalau tidak, pesan diabaikan."
+        "detail": "Apakah pesan ini benar-benar dari aplikasi chat-nya, bukan pesan palsu? Apakah pengirimnya ada di daftar nomor yang diizinkan? Kalau tidak, pesan diabaikan."
       },
       {
         "title": "Tunggu 20 detik",
@@ -109,7 +109,7 @@
     "friend-name": "Teman",
     "friend-message": "Makan malam jam 7?",
     "middle": [
-      "Worker mengecek pesan itu benar dari WhatsApp dan dari nomor yang ada di daftar saya. Ia menunggu 20 detik kalau-kalau ada pesan susulan. Lalu riwayat chat dikirim ke Claude, dan Claude kembali dengan draf, keputusan \"kirim\", dan alasannya.",
+      "Worker mengecek pesan itu benar dari aplikasi chat-nya dan dari nomor yang ada di daftar saya. Ia menunggu 20 detik kalau-kalau ada pesan susulan. Lalu riwayat chat dikirim ke Claude, dan Claude kembali dengan draf, keputusan \"kirim\", dan alasannya.",
       "Saya sedang di shadow mode, jadi drafnya masuk ke saya:"
     ],
     "phone-label": "di HP saya sendiri",
@@ -121,23 +121,25 @@
       "Jadi saya ajari. Satu baris (aturannya saya tulis dalam bahasa Inggris, artinya: jangan sebut di mana saya berada kecuali saya sendiri yang bilang):"
     ],
     "after-fact": [
-      "Mulai sekarang, aturan itu ikut di setiap draf. Teman saya tidak pernah melihat versi pertama. Tidak ada yang perlu dibatalkan, tidak ada yang perlu dijelaskan."
+      "Mulai sekarang, agen tahu aturan itu. Teman saya tidak pernah melihat versi pertama. Tidak ada yang perlu dibatalkan, tidak ada yang perlu dijelaskan."
     ]
   },
   "teach": {
-    "title": "Cara saya mengajarinya sekarang (dan kenapa tidak akan bertahan)",
+    "title": "Cara saya mengajarinya di awal (dan kenapa tidak bertahan)",
     "paragraphs": [
-      "Saat ini, cara mengajarinya lewat pesan **/fact** tadi. Setiap fakta yang saya kirim masuk ke setiap prompt, setiap kali.",
-      "Bagian yang saya suka: **modelnya tidak pernah berubah. Catatannya yang berubah.** Saya tidak melatih apa-apa. Saya cuma memberinya contekan yang lebih baik.",
-      "Bagian yang saya tidak suka: cara ini tidak bisa diskalakan. Setiap fakta baru membuat setiap prompt makin panjang, bahkan saat faktanya tidak ada hubungannya dengan pesan yang dibalas. Aturan soal rencana makan malam ikut terbawa waktu bos saya tanya soal deck."
+      "Awalnya, cara mengajarinya lewat pesan **/fact** tadi. Setiap fakta yang saya kirim masuk ke setiap prompt, setiap kali.",
+      "Bagian yang saya suka, dan ini masih berlaku: **modelnya tidak pernah berubah. Catatannya yang berubah.** Saya tidak melatih apa-apa. Saya cuma memberinya contekan yang lebih baik.",
+      "Bagian yang saya tidak suka: cara itu tidak bisa diskalakan. Setiap fakta baru membuat setiap prompt makin panjang, bahkan saat faktanya tidak ada hubungannya dengan pesan yang dibalas. Aturan soal rencana makan malam ikut terbawa waktu bos saya tanya soal deck."
     ]
   },
   "next": {
-    "title": "Selanjutnya: belajar dari koreksi saya",
+    "title": "Sekarang: belajar dari koreksi saya",
     "paragraphs": [
-      "Biar jelas dulu: **bagian ini belum dibuat.**",
-      "Rencananya adalah RAG di atas koreksi-koreksi saya sendiri. Setiap kali saya memperbaiki draf, balasan yang lebih baik disimpan sebagai contoh. Saat ada pesan baru, agen mencari koreksi lama yang paling mirip dan fakta yang relevan untuk pesan itu. Hanya itu yang masuk ke prompt.",
-      "Jadi alih-alih membawa semua aturan ke mana-mana, ia cukup membawa beberapa yang pas. Makin sering saya koreksi di shadow mode, makin bagus koleksi contohnya. Shadow mode bukan lagi sekadar jaring pengaman, tapi jadi cara agen ini belajar."
+      "Kabar terbaru sejak artikel ini pertama ditulis: **bagian ini sekarang sudah dibuat.** Saat ini berjalan di mode tes dan belum diuji secara langsung.",
+      "Caranya adalah RAG di atas koreksi-koreksi saya sendiri. Setiap draf shadow sekarang diakhiri baris `/fix`. Kalau balasannya salah, saya kirim balasan yang lebih baik, dan itu disimpan sebagai contoh. `/fixes` menampilkan semua yang sudah ia pelajari.",
+      "Saat ada pesan baru, agen mencari koreksi lama yang paling mirip dan fakta yang relevan untuk pesan itu. Hanya itu yang masuk ke prompt. Jadi alih-alih membawa semua aturan ke mana-mana, ia cukup membawa beberapa yang pas.",
+      "Makin sering saya koreksi di shadow mode, makin bagus koleksi contohnya. Shadow mode bukan lagi sekadar jaring pengaman, tapi jadi cara agen ini belajar.",
+      "Satu lagi perubahan rencana: **uji coba pertama berjalan di Telegram, bukan WhatsApp.** Jalur resmi WhatsApp butuh bisnis yang terdaftar, jadi WhatsApp menyusul nanti, setelah agen ini terbukti layak. Shadow mode dan rem-rem di bawah ikut tanpa perubahan."
     ]
   },
   "brakes": {
@@ -153,7 +155,7 @@
     "checks": [
       "**Kill switch:** kalau aktif, tidak ada yang keluar. Titik.",
       "**/pause:** satu pesan dari saya dan agen berhenti mengirim.",
-      "**Aturan 24 jam WhatsApp:** WhatsApp hanya mengizinkan nomor bisnis membalas bebas dalam 24 jam sejak pesan terakhir lawan bicara. Agen mematuhi itu, bukan baru tahu setelah kena masalah.",
+      "**Aturan 24 jam WhatsApp:** WhatsApp hanya mengizinkan nomor bisnis membalas bebas dalam 24 jam sejak pesan terakhir lawan bicara. Pengecekan ini sudah siap untuk hari ketika agen pindah dari Telegram ke WhatsApp, supaya tidak baru tahu setelah kena masalah.",
       "**Mode tes:** kalau aktif, agen hanya bisa mengirim pesan ke nomor saya sendiri."
     ],
     "outro": "Perhatikan apa yang tidak ada di daftar itu: hal-hal yang canggih. Remnya sederhana, polos, dan susah diakali. Justru itu intinya."

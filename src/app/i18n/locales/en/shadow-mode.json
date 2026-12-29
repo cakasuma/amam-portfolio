@@ -52,12 +52,12 @@
     "intro": "Before shadow mode makes sense, it helps to see the whole path. Every message goes through the same steps:",
     "steps": [
       {
-        "title": "A WhatsApp message arrives",
+        "title": "A message arrives",
         "detail": "Someone texts me. The message lands on a Cloudflare Worker first."
       },
       {
         "title": "The Worker checks who it is",
-        "detail": "Did this really come from WhatsApp? Is the sender on my allowed list? If not, the message is ignored."
+        "detail": "Did this really come from the chat app, and not someone faking it? Is the sender on my allowed list? If not, the message is ignored."
       },
       {
         "title": "Wait 20 seconds",
@@ -109,7 +109,7 @@
     "friend-name": "Friend",
     "friend-message": "Dinner at 7?",
     "middle": [
-      "The Worker checks it really came from WhatsApp and from a number on my list. It waits 20 seconds in case more messages follow. Then the chat history goes to Claude, and Claude comes back with a draft, the decision \"send\", and a reason.",
+      "The Worker checks it really came from the chat app and from a number on my list. It waits 20 seconds in case more messages follow. Then the chat history goes to Claude, and Claude comes back with a draft, the decision \"send\", and a reason.",
       "I'm in shadow mode, so the draft comes to me:"
     ],
     "phone-label": "on my own phone",
@@ -121,23 +121,25 @@
       "So I teach it. One line:"
     ],
     "after-fact": [
-      "From now on, that rule rides along with every draft. My friend never saw the first version. Nothing to undo, nothing to explain."
+      "From now on, the agent knows that rule. My friend never saw the first version. Nothing to undo, nothing to explain."
     ]
   },
   "teach": {
-    "title": "How I teach it today (and why it won't last)",
+    "title": "How I first taught it (and why that didn't last)",
     "paragraphs": [
-      "Right now, teaching works through those **/fact** messages. Every fact I send goes into every prompt, every time.",
-      "Here's the part I like: **the model never changes. Its notes do.** I'm not training anything. I'm just handing it a better cheat sheet.",
-      "Here's the part I don't like: it doesn't scale. Every new fact makes every prompt longer, even when the fact has nothing to do with the message. A rule about dinner plans rides along when my boss asks about a deck."
+      "At first, teaching worked through those **/fact** messages. Every fact I sent went into every prompt, every time.",
+      "Here's the part I like, and it still holds: **the model never changes. Its notes do.** I'm not training anything. I'm just handing it a better cheat sheet.",
+      "Here's the part I didn't like: it doesn't scale. Every new fact made every prompt longer, even when the fact had nothing to do with the message. A rule about dinner plans rode along when my boss asked about a deck."
     ]
   },
   "next": {
-    "title": "What's next: learning from my fixes",
+    "title": "Now: learning from my fixes",
     "paragraphs": [
-      "Let me be clear first: **this part is not built yet.**",
-      "The plan is RAG over my own fixes. When I correct a draft, the better reply gets saved as an example. When a new message comes in, the agent looks up the closest past fixes and the facts that matter for this message. Only those go into the prompt.",
-      "So instead of carrying every rule everywhere, it carries the few that fit. The more I fix in shadow mode, the better that library gets. Shadow mode stops being just a safety net and becomes the way the agent learns."
+      "Update since I first wrote this: **this part is now built.** It's running in test mode and hasn't been tested live yet.",
+      "It's RAG over my own fixes. Every shadow draft now ends with a `/fix` line. If the reply is wrong, I send back a better one, and it gets saved as an example. `/fixes` lists everything it has learned so far.",
+      "When a new message comes in, the agent looks up the closest past fixes and the facts that matter for this message. Only those go into the prompt. So instead of carrying every rule everywhere, it carries the few that fit.",
+      "The more I fix in shadow mode, the better that library gets. Shadow mode stops being just a safety net and becomes the way the agent learns.",
+      "One more change of plan: **the first pilot runs on Telegram, not WhatsApp.** WhatsApp's official route needs a registered business, so WhatsApp comes later, once the agent has earned it. Shadow mode and the brakes below come along unchanged."
     ]
   },
   "brakes": {
@@ -153,7 +155,7 @@
     "checks": [
       "**Kill switch:** when it's on, nothing goes out. Full stop.",
       "**/pause:** one message from me and the agent stops sending.",
-      "**WhatsApp's 24-hour rule:** WhatsApp only lets a business number reply freely within 24 hours of the other person's last message. The agent respects that instead of finding out the hard way.",
+      "**WhatsApp's 24-hour rule:** WhatsApp only lets a business number reply freely within 24 hours of the other person's last message. The check is ready for the day the agent moves from Telegram to WhatsApp, so it never finds out the hard way.",
       "**Test mode:** when it's on, the agent can only message my own number."
     ],
     "outro": "Notice what's missing from that list: anything clever. The brakes are dumb, simple and hard to get around. That's the point."

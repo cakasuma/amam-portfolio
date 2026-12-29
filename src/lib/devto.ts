@@ -33,39 +33,42 @@ export interface BlogPost {
   isInternal?: boolean;
 }
 
-// Static blog posts that are hosted on this site (not from dev.to)
+// Featured posts, pinned here so they show in the Featured section.
+//
+// Both were first hosted on this site and moved to dev.to on 2026-03-21, when
+// their local pages were removed. Dates and URLs are the dev.to copies, so
+// a card no longer links to a page that 404s and the Featured card shows the
+// same date as the same post under All Posts.
 export const STATIC_BLOG_POSTS: BlogPost[] = [
   {
     id: 0,
     title: "GitHub Copilot in 2025: Agents, PR Reviews & Coding on the Go",
     excerpt:
       "Copilot has grown far beyond autocomplete. Discover how Copilot Agents can autonomously complete multi-step tasks, how PR review comments help your whole team ship cleaner code, and how you can use Copilot from your phone — anywhere, anytime.",
-    date: "2025-03-01T00:00:00Z",
+    date: "2026-03-21T15:36:57Z",
     readTime: "10 min read",
     category: "AI Tools",
     tags: ["github-copilot", "copilot-agents", "ai", "productivity", "mobile", "code-review"],
-    url: "/blog/copilot",
+    url: "https://dev.to/cakasuma/github-copilot-in-2025-agents-pr-reviews-coding-on-the-go-19nf",
     coverImage: null,
     featured: true,
     reactionsCount: 0,
     commentsCount: 0,
-    isInternal: true,
   },
   {
     id: 1,
     title: "Build & Ship a Real App From Your Phone — No Laptop Needed",
     excerpt:
       "You don't need a laptop to ship a real app. With Claude, GitHub Copilot, and Vercel, I built two live apps entirely from my phone. Here's the exact workflow.",
-    date: "2026-03-21T00:00:00Z",
+    date: "2026-03-21T15:38:12Z",
     readTime: "5 min read",
     category: "AI Tools",
     tags: ["claude", "copilot", "vercel", "mobile", "ai", "productivity"],
-    url: "/blog/build-app-from-phone",
+    url: "https://dev.to/cakasuma/build-ship-a-real-app-from-your-phone-no-laptop-needed-4p56",
     coverImage: null,
     featured: true,
     reactionsCount: 0,
     commentsCount: 0,
-    isInternal: true,
   },
 ];
 

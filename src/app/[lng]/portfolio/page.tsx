@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import Image from "next/image";
 import PageLayout, {
@@ -87,7 +89,7 @@ const projects: Project[] = [
     id: 6,
     title: "MoneyLion",
     description:
-      "Drove engineering excellence at MoneyLion, a leading fintech platform. Led organization-wide initiatives to enhance design system and monitoring infrastructure, built and documented mobile payment features using React Native, Redux, and Redux Saga, managed iOS and Android deployment pipelines, and maintained 99.9x% availability while ensuring exceptional code quality and architecture.",
+      "Drove engineering excellence at MoneyLion, a leading fintech platform. Led organization-wide initiatives to enhance design system and monitoring infrastructure, built and documented mobile payment features using React Native, Redux, and Redux Saga, managed iOS and Android deployment pipelines, and maintained 99.9%+ availability while ensuring exceptional code quality and architecture.",
     image: "/projects/moneylion.svg",
     technologies: ["React Native", "Redux", "Redux Saga", "iOS", "Android", "Mobile Payments"],
     demoUrl: "https://app.moneylion.com",
@@ -124,6 +126,11 @@ const webApps = [
     githubUrl: null,
   },
 ];
+
+export async function generateMetadata({ params }: PortfolioProps): Promise<Metadata> {
+  const { lng } = await params;
+  return localizedPageMetadata(lng, "/portfolio");
+}
 
 export default async function Portfolio({ params }: PortfolioProps) {
   const { lng } = await params;

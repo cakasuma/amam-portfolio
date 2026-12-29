@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/page-metadata";
 import {
   FaEnvelope,
   FaPhone,
@@ -19,6 +21,11 @@ interface ContactProps {
   params: Promise<{
     lng: string;
   }>;
+}
+
+export async function generateMetadata({ params }: ContactProps): Promise<Metadata> {
+  const { lng } = await params;
+  return localizedPageMetadata(lng, "/contact");
 }
 
 export default async function Contact({ params }: ContactProps) {

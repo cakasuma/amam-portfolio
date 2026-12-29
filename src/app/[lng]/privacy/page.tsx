@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { localizedPageMetadata } from "@/lib/page-metadata";
 
 interface PrivacyPageProps {
   params: Promise<{ lng: string }>;
 }
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Privacy Policy for amammustofa.com, including analytics and advertising data practices.",
-};
+export async function generateMetadata({ params }: PrivacyPageProps): Promise<Metadata> {
+  const { lng } = await params;
+  return {
+    title: "Privacy Policy",
+    description:
+      "Privacy Policy for amammustofa.com, including analytics and advertising data practices.",
+    ...localizedPageMetadata(lng, "/privacy"),
+  };
+}
 
 export default async function PrivacyPage({ params }: PrivacyPageProps) {
   const { lng } = await params;

@@ -7,6 +7,7 @@ import { SmartFooter } from "@/app/components/SmartFooter";
 import { Footer } from "@/app/components/Footer";
 import { StructuredData } from "@/app/components/StructuredData";
 import { usingTranslation } from "@/app/i18n";
+import { BASE_OPEN_GRAPH } from "@/lib/page-metadata";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -58,22 +59,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.amammustofa.com"
   ),
-  alternates: {
-    canonical: "/",
-    languages: {
-      "en-US": "/en",
-      "id-ID": "/id",
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    title: "Mustofa Amami - Full-Stack Developer & UI/UX Enthusiast",
-    description:
-      "Professional portfolio showcasing full-stack development expertise, modern web technologies, and creative problem-solving.",
-    siteName: "Mustofa Amami Portfolio",
-  },
+  // No canonical or Open Graph URL here: a value set in the layout is
+  // inherited by every page, which is how every page came to declare the site
+  // root as its canonical. Each page sets its own via `localizedPageMetadata`.
+  openGraph: BASE_OPEN_GRAPH,
   twitter: {
     card: "summary_large_image",
     title: "Mustofa Amami - Full-Stack Developer",

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import PageLayout, {
@@ -23,6 +25,11 @@ interface BlogProps {
   params: Promise<{
     lng: string;
   }>;
+}
+
+export async function generateMetadata({ params }: BlogProps): Promise<Metadata> {
+  const { lng } = await params;
+  return localizedPageMetadata(lng, "/blog");
 }
 
 export default async function Blog({ params }: BlogProps) {

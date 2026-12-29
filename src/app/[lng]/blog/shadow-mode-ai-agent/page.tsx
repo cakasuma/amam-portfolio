@@ -364,6 +364,18 @@ export default async function ShadowModePost({ params }: ShadowModePostProps) {
             </section>
 
             <section>
+              <H2>{t("try.title")}</H2>
+              <p>{t("try.intro")}</p>
+              <ol className="mt-4 space-y-3 list-decimal pl-6">
+                {list(t, "try.steps").map((text) => (
+                  <li key={text}>
+                    <Rich text={text} />
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section>
               <H2>{t("lesson.title")}</H2>
               <Paragraphs items={list(t, "lesson.paragraphs")} />
               <div className="mt-6 p-5 bg-secondary/10 border border-secondary/40 rounded-lg">

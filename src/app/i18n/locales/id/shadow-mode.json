@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "title": "Shadow Mode: Biarkan Agen AI-mu Latihan ke Kamu Dulu",
+    "description": "Saya sedang membangun agen AI WhatsApp yang membalas pesan atas nama saya. Sebelum bicara ke siapa pun, ia latihan dulu ke saya. Begini cara kerja shadow mode, pesan demi pesan, dan kenapa saya memasang remnya dulu sebelum mesinnya.",
+    "date": "29 Desember 2026",
+    "read-time": "5 menit baca",
+    "category": "Agen AI",
+    "keywords": [
+      "shadow mode",
+      "agen AI",
+      "agen AI WhatsApp",
+      "keamanan AI",
+      "Claude",
+      "Cloudflare Workers",
+      "human in the loop"
+    ]
+  },
+  "opener": {
+    "lead": [
+      "Bagian paling menakutkan dari agen AI bukan seberapa pintar dia.",
+      "Tapi tombol kirimnya."
+    ],
+    "before-chat": [
+      "Saya sedang membangun agen WhatsApp pribadi. Ia membaca pesan saya dan menulis balasan untuk saya. Kedengarannya keren, sampai kamu membayangkan pertama kali ia salah balas.",
+      "Bayangkan ini. Bos saya kirim pesan:"
+    ],
+    "chat-label": "yang bisa saja terjadi (contoh karangan)",
+    "boss-name": "Bos",
+    "boss-message": "Bisa selesaikan deck untuk klien sampai besok?",
+    "ai-name": "AI saya, mode otomatis",
+    "ai-message": "Siap bos! Sekalian saya ambil shift hari Sabtu juga.",
+    "after-chat": [
+      "Padahal tidak ada yang tanya soal Sabtu.",
+      "Tapi sekarang sudah tertulis. Atas nama saya. Dan Sabtu saya kerja.",
+      "Kalau kamu datang dari video saya, ini cerita lengkapnya. Versi singkatnya: **shadow mode pasti menangkap balasan itu** sebelum bos saya sempat melihatnya. Begini caranya."
+    ]
+  },
+  "what": {
+    "title": "Apa sebenarnya shadow mode itu",
+    "before-code": [
+      "Di shadow mode, agen tetap mengerjakan semuanya. Ia membaca chat, menulis balasan, dan memutuskan apa yang akan ia lakukan.",
+      "Lalu balasannya dikirim ke saya, bukan ke orangnya.",
+      "Drafnya tidak pernah sampai ke lawan bicara. Draf itu masuk ke HP saya sendiri, seperti ini:"
+    ],
+    "after-code": [
+      "Sudah, itu saja. Ini gladi resik, dan penontonnya cuma saya.",
+      "Kalau drafnya jelek, tidak ada yang dirugikan. Saya tidak perlu minta maaf ke siapa pun. Saya tinggal perbaiki prompt-nya. **Yang saya perbaiki itu prompt, bukan percakapan sungguhan.**"
+    ]
+  },
+  "flow": {
+    "title": "Perjalanan sebuah pesan di dalam agen",
+    "intro": "Supaya shadow mode masuk akal, ada baiknya lihat jalurnya dari awal sampai akhir. Setiap pesan melewati langkah yang sama:",
+    "steps": [
+      {
+        "title": "Pesan WhatsApp masuk",
+        "detail": "Seseorang mengirim pesan ke saya. Pesan itu mampir dulu ke Cloudflare Worker."
+      },
+      {
+        "title": "Worker mengecek siapa pengirimnya",
+        "detail": "Apakah pesan ini benar-benar dari WhatsApp? Apakah pengirimnya ada di daftar nomor yang diizinkan? Kalau tidak, pesan diabaikan."
+      },
+      {
+        "title": "Tunggu 20 detik",
+        "detail": "Orang suka kirim tiga pesan untuk hal yang cukup satu pesan. Agen menunggu, mengumpulkannya, lalu membalas sekali saja."
+      },
+      {
+        "title": "Claude membaca chat",
+        "detail": "200 pesan terakhir di chat itu dikirim ke Claude, supaya ia paham konteksnya."
+      },
+      {
+        "title": "Claude mengembalikan draf dan keputusan",
+        "detail": "Sebuah balasan, ditambah keputusan kirim, tahan, atau serahkan ke saya, lengkap dengan alasannya."
+      }
+    ],
+    "mode-step": {
+      "title": "Saya sedang di mode apa?",
+      "detail": "Ganti mode butuh PIN. Sebelum apa pun terkirim, ada empat pengecekan: kill switch, /pause, aturan 24 jam WhatsApp, dan mode tes."
+    },
+    "modes": [
+      {
+        "name": "Shadow",
+        "detail": "Draf hanya masuk ke HP saya. Tidak ada orang lain yang melihat.",
+        "status": "Sudah dibuat"
+      },
+      {
+        "name": "Approve",
+        "detail": "Agen menunggu /ok dari saya. Kalau 30 menit tidak ada /ok, draf dibuang, tidak pernah terkirim.",
+        "status": "Sudah dibuat"
+      },
+      {
+        "name": "Auto",
+        "detail": "Agen mengirim sendiri.",
+        "status": "Belum dibuat, sengaja"
+      }
+    ],
+    "caption": "Perjalanan satu pesan di agen saya saat ini.",
+    "after": [
+      "Pengecekan di awal memang sengaja dibuat membosankan. Pesan dari orang asing bahkan tidak pernah sampai ke AI. Jeda 20 detik mencegah agen membalas \"halo\", \"ada?\" dan \"mau tanya dong\" sebagai tiga balasan terpisah.",
+      "Bagian yang menarik ada di langkah 5. Claude tidak cuma menulis kata-kata. Ia juga bilang mau diapakan balasannya: **kirim**, **tahan**, atau **serahkan** ke saya karena yang ini butuh manusia. Dan ia wajib kasih alasan. Alasan itu sangat berharga waktu saya meninjau draf, karena saya bisa lihat *kenapa* ia menganggap balasannya sudah pas."
+    ]
+  },
+  "example": {
+    "title": "Satu pesan, dari awal sampai akhir",
+    "intro": [
+      "Yuk ikuti satu pesan sampai selesai. Contoh ini karangan, tapi persis jenis hal yang jadi alasan shadow mode ada.",
+      "Seorang teman kirim pesan:"
+    ],
+    "incoming-label": "pesan masuk",
+    "friend-name": "Teman",
+    "friend-message": "Makan malam jam 7?",
+    "middle": [
+      "Worker mengecek pesan itu benar dari WhatsApp dan dari nomor yang ada di daftar saya. Ia menunggu 20 detik kalau-kalau ada pesan susulan. Lalu riwayat chat dikirim ke Claude, dan Claude kembali dengan draf, keputusan \"kirim\", dan alasannya.",
+      "Saya sedang di shadow mode, jadi drafnya masuk ke saya:"
+    ],
+    "phone-label": "di HP saya sendiri",
+    "agent-name": "Agen saya",
+    "agent-message": "[shadow #1] I would reply: Boleh! Aku masih di kantor, nanti langsung berangkat dari sini.",
+    "before-fact": [
+      "Ramah. Membantu. Terdengar seperti saya.",
+      "Dan barusan ia memberi tahu orang lain di mana saya berada. Saya tidak pernah bilang itu boleh. Di mode otomatis, pesan itu sudah terkirim. Di shadow mode, itu cuma catatan untuk saya sendiri.",
+      "Jadi saya ajari. Satu baris (aturannya saya tulis dalam bahasa Inggris, artinya: jangan sebut di mana saya berada kecuali saya sendiri yang bilang):"
+    ],
+    "after-fact": [
+      "Mulai sekarang, aturan itu ikut di setiap draf. Teman saya tidak pernah melihat versi pertama. Tidak ada yang perlu dibatalkan, tidak ada yang perlu dijelaskan."
+    ]
+  },
+  "teach": {
+    "title": "Cara saya mengajarinya sekarang (dan kenapa tidak akan bertahan)",
+    "paragraphs": [
+      "Saat ini, cara mengajarinya lewat pesan **/fact** tadi. Setiap fakta yang saya kirim masuk ke setiap prompt, setiap kali.",
+      "Bagian yang saya suka: **modelnya tidak pernah berubah. Catatannya yang berubah.** Saya tidak melatih apa-apa. Saya cuma memberinya contekan yang lebih baik.",
+      "Bagian yang saya tidak suka: cara ini tidak bisa diskalakan. Setiap fakta baru membuat setiap prompt makin panjang, bahkan saat faktanya tidak ada hubungannya dengan pesan yang dibalas. Aturan soal rencana makan malam ikut terbawa waktu bos saya tanya soal deck."
+    ]
+  },
+  "next": {
+    "title": "Selanjutnya: belajar dari koreksi saya",
+    "paragraphs": [
+      "Biar jelas dulu: **bagian ini belum dibuat.**",
+      "Rencananya adalah RAG di atas koreksi-koreksi saya sendiri. Setiap kali saya memperbaiki draf, balasan yang lebih baik disimpan sebagai contoh. Saat ada pesan baru, agen mencari koreksi lama yang paling mirip dan fakta yang relevan untuk pesan itu. Hanya itu yang masuk ke prompt.",
+      "Jadi alih-alih membawa semua aturan ke mana-mana, ia cukup membawa beberapa yang pas. Makin sering saya koreksi di shadow mode, makin bagus koleksi contohnya. Shadow mode bukan lagi sekadar jaring pengaman, tapi jadi cara agen ini belajar."
+    ]
+  },
+  "brakes": {
+    "title": "Tiga mode, empat rem",
+    "modes-intro": "Shadow mode adalah satu dari tiga mode:",
+    "modes": [
+      "**Shadow:** draf hanya masuk ke saya. Semuanya dimulai dari sini.",
+      "**Approve:** agen menunggu saya mengirim `/ok`. Kalau dalam 30 menit saya tidak menjawab, draf dibuang. Tidak pernah terkirim. Diam adalah pilihan aman bawaannya.",
+      "**Auto:** agen mengirim sendiri. Mode ini belum saya buat, dan itu memang disengaja."
+    ],
+    "pin": "Ganti mode butuh PIN, supaya satu pesan nyasar tidak bisa mengubah agen jadi lebih berani.",
+    "checks-intro": "Dan sebelum apa pun terkirim, empat pengecekan harus lolos:",
+    "checks": [
+      "**Kill switch:** kalau aktif, tidak ada yang keluar. Titik.",
+      "**/pause:** satu pesan dari saya dan agen berhenti mengirim.",
+      "**Aturan 24 jam WhatsApp:** WhatsApp hanya mengizinkan nomor bisnis membalas bebas dalam 24 jam sejak pesan terakhir lawan bicara. Agen mematuhi itu, bukan baru tahu setelah kena masalah.",
+      "**Mode tes:** kalau aktif, agen hanya bisa mengirim pesan ke nomor saya sendiri."
+    ],
+    "outro": "Perhatikan apa yang tidak ada di daftar itu: hal-hal yang canggih. Remnya sederhana, polos, dan susah diakali. Justru itu intinya."
+  },
+  "lesson": {
+    "title": "Pelajarannya",
+    "paragraphs": [
+      "Waktu mulai, saya maunya bagian yang seru. AI yang bisa membalas seperti saya. Ternyata bagian yang seru itu justru yang gampang.",
+      "Bagian yang susah adalah memutuskan kapan ia boleh bicara. Dan itu harus diputuskan sebelum ia sempat bicara."
+    ],
+    "quote": "Pasang remnya dulu, baru mesinnya.",
+    "next-step": "**Langkah berikutmu:** kalau kamu sedang membangun agen yang bicara ke orang lain, buat versi pertamanya hanya bicara ke kamu. Arahkan setiap draf ke dirimu sendiri, baca selama beberapa waktu, dan perbaiki apa yang kamu temukan. Kamu akan belajar lebih banyak dari seminggu draf jelek yang tidak dilihat siapa-siapa, daripada dari satu balasan bagus yang terkirim karena untung-untungan."
+  }
+}

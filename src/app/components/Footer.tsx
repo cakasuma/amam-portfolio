@@ -45,7 +45,7 @@ export async function Footer({ lng }: FooterProps) {
               rel="noopener noreferrer"
               className="text-muted hover:text-primary transition-colors"
             >
-              Twitter
+              X
             </a>
             <Link href={`/${lng}/privacy`} className="text-muted hover:text-primary transition-colors">
               {t("privacy") || "Privacy"}

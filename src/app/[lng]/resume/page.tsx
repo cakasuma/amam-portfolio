@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/page-metadata";
 import PageLayout, {
   PageHeader,
   Section,
@@ -28,6 +30,11 @@ const ACCENT_CLASSES = {
   warning: { border: "border-warning hover:border-warning/80", text: "text-warning" },
   success: { border: "border-success hover:border-success/80", text: "text-success" },
 };
+
+export async function generateMetadata({ params }: ResumeProps): Promise<Metadata> {
+  const { lng } = await params;
+  return localizedPageMetadata(lng, "/resume");
+}
 
 export default async function Resume({ params }: ResumeProps) {
   const { lng } = await params;

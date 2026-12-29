@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { localizedPageMetadata } from "@/lib/page-metadata";
 
 interface TermsPageProps {
   params: Promise<{ lng: string }>;
 }
 
-export const metadata: Metadata = {
-  title: "Terms and Conditions",
-  description: "Terms and Conditions for using amammustofa.com.",
-};
+export async function generateMetadata({ params }: TermsPageProps): Promise<Metadata> {
+  const { lng } = await params;
+  return {
+    title: "Terms and Conditions",
+    description: "Terms and Conditions for using amammustofa.com.",
+    ...localizedPageMetadata(lng, "/terms"),
+  };
+}
 
 export default async function TermsPage({ params }: TermsPageProps) {
   const { lng } = await params;

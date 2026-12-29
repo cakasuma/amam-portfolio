@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/page-metadata";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -16,6 +18,11 @@ interface HomeProps {
   params: Promise<{
     lng: string;
   }>;
+}
+
+export async function generateMetadata({ params }: HomeProps): Promise<Metadata> {
+  const { lng } = await params;
+  return localizedPageMetadata(lng, "");
 }
 
 export default async function Home({ params }: HomeProps) {
@@ -65,7 +72,7 @@ export default async function Home({ params }: HomeProps) {
     {
       href: "https://x.com/cakasuma",
       icon: FaTwitter,
-      label: "Twitter",
+      label: "X",
       color: "from-sky-500 to-sky-600",
       hoverColor: "from-sky-400 to-sky-500",
     },

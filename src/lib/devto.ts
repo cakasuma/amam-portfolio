@@ -36,6 +36,22 @@ export interface BlogPost {
 // Static blog posts that are hosted on this site (not from dev.to)
 export const STATIC_BLOG_POSTS: BlogPost[] = [
   {
+    id: 2,
+    title: "Shadow Mode: Let Your AI Agent Practise on You First",
+    excerpt:
+      "I'm building a WhatsApp AI agent that replies for me. Before it talks to anyone, it practises on me. Here's how shadow mode works, message by message, and why I built the brakes before the engine.",
+    date: "2026-12-29T00:00:00Z",
+    readTime: "5 min read",
+    category: "AI Agents",
+    tags: ["ai-agents", "whatsapp", "claude", "cloudflare-workers", "safety"],
+    url: "/blog/shadow-mode-ai-agent",
+    coverImage: null,
+    featured: true,
+    reactionsCount: 0,
+    commentsCount: 0,
+    isInternal: true,
+  },
+  {
     id: 0,
     title: "GitHub Copilot in 2025: Agents, PR Reviews & Coding on the Go",
     excerpt:

@@ -49,6 +49,18 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://www.amammustofa.com/en/blog/shadow-mode-ai-agent</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.amammustofa.com/id/blog/shadow-mode-ai-agent</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
     <loc>https://www.amammustofa.com/en/contact</loc>
     <lastmod>2025-12-28</lastmod>
     <priority>0.7</priority>

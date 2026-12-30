@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "title": "Shadow Mode: Let Your AI Agent Practise on You First",
+    "description": "I'm building an AI agent that replies to my messages for me. Before it talks to anyone, it practises on me. Here's how shadow mode works, one message at a time, and how to add it to your own agent.",
+    "date": "December 29, 2026",
+    "read-time": "6 min read",
+    "category": "AI Agents",
+    "keywords": [
+      "shadow mode",
+      "AI agent",
+      "WhatsApp AI agent",
+      "AI safety",
+      "Claude",
+      "Cloudflare Workers",
+      "human in the loop"
+    ]
+  },
+  "opener": {
+    "lead": [
+      "The scariest part of an AI agent isn't how smart it is.",
+      "It's the send button."
+    ],
+    "before-chat": [
+      "I'm building a personal chat agent. It reads my messages and writes replies for me. Built for WhatsApp, piloting on Telegram first (more on that later).",
+      "Sounds great. Until the first time it gets one wrong. Like this:"
+    ],
+    "chat-label": "what could have happened (made-up example)",
+    "boss-name": "Boss",
+    "boss-message": "Can you finish the client deck by tomorrow?",
+    "ai-name": "My AI, on auto",
+    "ai-message": "Sure boss! I'll also take the Saturday shift.",
+    "after-chat": [
+      "Nobody asked about Saturday.",
+      "But now it's in writing. In my name. And I'm working Saturday.",
+      "If you came here from my video, this is the full story. Short version: **shadow mode would have caught that reply** before my boss ever saw it."
+    ]
+  },
+  "what": {
+    "title": "What shadow mode actually is",
+    "before-code": [
+      "In shadow mode, the agent does all the work. It reads the chat, writes the reply, and decides what it would do.",
+      "Then it sends that reply to me instead.",
+      "The other person never sees it. It lands on my own phone, like this:"
+    ],
+    "after-code": [
+      "That's it. A rehearsal, and I'm the only one in the audience.",
+      "A bad draft hurts nobody. No apology, no awkward follow-up. I just fix it. **I'm fixing a prompt, not a real conversation.**"
+    ]
+  },
+  "flow": {
+    "title": "How a message moves through the agent",
+    "intro": "First, the whole path. Every message goes through the same steps:",
+    "steps": [
+      {
+        "title": "A message arrives",
+        "detail": "Someone texts me. The message lands on a Cloudflare Worker first."
+      },
+      {
+        "title": "The Worker checks who it is",
+        "detail": "Did this really come from the chat app, and not someone faking it? Is the sender on my allowed list? If not, the message is ignored."
+      },
+      {
+        "title": "Wait 20 seconds",
+        "detail": "People send three messages where one would do. The agent waits, batches them, and answers once."
+      },
+      {
+        "title": "Claude reads the chat",
+        "detail": "The last 200 messages of that chat go to Claude, so it has the context."
+      },
+      {
+        "title": "Claude returns a draft and a decision",
+        "detail": "A reply, plus send, hold or hand off, with a reason for the choice."
+      }
+    ],
+    "mode-step": {
+      "title": "Which mode am I in?",
+      "detail": "Changing mode needs a PIN. Before anything is sent, four checks run: the kill switch, /pause, WhatsApp's 24-hour rule, and test mode."
+    },
+    "modes": [
+      {
+        "name": "Shadow",
+        "detail": "The draft comes to my phone only. Nobody else sees it.",
+        "status": "Built"
+      },
+      {
+        "name": "Approve",
+        "detail": "The agent waits for my /ok. No /ok in 30 minutes means it's dropped, never sent.",
+        "status": "Built"
+      },
+      {
+        "name": "Auto",
+        "detail": "The agent sends by itself.",
+        "status": "Not built, on purpose"
+      }
+    ],
+    "caption": "How one message moves through my agent today.",
+    "after": [
+      "The first checks are boring on purpose. A stranger's message never even reaches the AI. And the 20-second wait means \"hey\", \"you there?\" and \"quick question\" get one reply, not three.",
+      "The interesting part is step 5. Claude doesn't just write words. It also says what to do with them: **send**, **hold**, or **hand off** to me because this one needs a human. And it has to give a reason. That reason is gold when I review drafts. I can see *why* it thought a reply was fine."
+    ]
+  },
+  "example": {
+    "title": "One message, start to finish",
+    "intro": [
+      "Let's follow one message all the way through. It's made up, but it's exactly the kind of thing shadow mode is for.",
+      "A friend texts me:"
+    ],
+    "incoming-label": "incoming",
+    "friend-name": "Friend",
+    "friend-message": "Dinner at 7?",
+    "middle": [
+      "The Worker checks it really came from the chat app and from someone on my list. It waits 20 seconds in case more messages follow. Then the chat goes to Claude, which comes back with a draft, the decision \"send\", and a reason.",
+      "I'm in shadow mode, so the draft comes to me:"
+    ],
+    "phone-label": "on my own phone",
+    "agent-name": "My agent",
+    "agent-message": "[shadow #1] I would reply: Yes! I'm still at the office, I'll come straight from there.",
+    "before-fact": [
+      "Friendly. Helpful. Sounds like me.",
+      "And it just told someone where I am. I never said that was okay. On auto, that message is already gone. In shadow mode, it's a note to myself.",
+      "So I teach it, in one line:"
+    ],
+    "after-fact": [
+      "Now the agent knows that rule. My friend never saw the first version. Nothing to undo, nothing to explain."
+    ]
+  },
+  "teach": {
+    "title": "How I first taught it (and why that didn't last)",
+    "paragraphs": [
+      "My first way of teaching it was those **/fact** messages. Every fact I sent went into every prompt, every time.",
+      "The part I like still holds: **the model never changes. Its notes do.** I'm not training anything. I'm just handing it a better cheat sheet.",
+      "The part I didn't like: it doesn't scale. Every new fact made every prompt longer, even when it had nothing to do with the message. My rule about dinner plans tagged along when my boss asked about a deck."
+    ]
+  },
+  "next": {
+    "title": "Now: learning from my fixes",
+    "paragraphs": [
+      "So I built the next step. **It's working now, in test mode.** I haven't tried it live yet.",
+      "It's RAG over my own fixes. Every shadow draft now ends with a `/fix` line. If the reply is wrong, I send back a better one, and it gets saved as an example. `/fixes` shows everything it has learned so far.",
+      "When a new message comes in, the agent looks up the closest past fixes and only the facts that matter for this message. Those go into the prompt, nothing else. Instead of carrying every rule everywhere, it carries the few that fit.",
+      "The more I fix in shadow mode, the better that collection gets. Shadow mode stops being just a safety net. It becomes how the agent learns.",
+      "About that pilot: **the first one runs on Telegram, not WhatsApp.** WhatsApp's official route needs a registered business, so WhatsApp waits until the agent has earned it. Shadow mode and every brake below come along unchanged."
+    ]
+  },
+  "brakes": {
+    "title": "Three modes, four brakes",
+    "modes-intro": "Shadow mode is one of three modes:",
+    "modes": [
+      "**Shadow:** drafts come to me only. Everything starts here.",
+      "**Approve:** the agent waits for my `/ok`. No answer within 30 minutes and the draft is dropped. Never sent. Silence is the safe default.",
+      "**Auto:** the agent sends on its own. I haven't built it, and that's on purpose."
+    ],
+    "pin": "Switching modes needs a PIN, so one stray message can't push the agent into a louder mode.",
+    "checks-intro": "And before anything goes out, four checks have to pass:",
+    "checks": [
+      "**Kill switch:** when it's on, nothing goes out. Full stop.",
+      "**/pause:** one message from me and the agent stops sending.",
+      "**WhatsApp's 24-hour rule:** WhatsApp only lets a business number reply freely within 24 hours of the other person's last message. The check is already there for the day the agent moves from Telegram to WhatsApp.",
+      "**Test mode:** when it's on, the agent can only message my own number."
+    ],
+    "outro": "Notice what's missing: anything clever. The brakes are dumb, simple and hard to get around. That's the point."
+  },
+  "lesson": {
+    "title": "The lesson",
+    "paragraphs": [
+      "When I started, I wanted the fun part: an AI that writes replies like me. Turns out that was the easy part.",
+      "The hard part is deciding when it's allowed to talk. And you want that decided before it ever gets the chance."
+    ],
+    "quote": "Build the brakes before the engine.",
+    "next-step": "Try shadow mode on your agent for a week, and read every draft. I'd love to hear what yours almost sent."
+  },
+  "try": {
+    "title": "Add shadow mode to your own agent",
+    "intro": "You don't need my setup for this. If your agent can send a message, you can give it a shadow mode this weekend:",
+    "steps": [
+      "**Send every draft to yourself first.** Swap the real send for a message to your own number or chat, with a label like `[shadow #1]` so you never mix it up with a real reply.",
+      "**Ask for a decision and a reason, not just text.** Send, hold or hand off, plus one line on why. The reason shows you how the agent thinks before it costs you anything.",
+      "**Build the off switch before the on switch.** A kill switch that blocks every send and a `/pause` command you can use from your phone. Add them first, while nothing can go wrong yet.",
+      "**Give yourself a one-line way to correct it.** A `/fact` or `/fix` command beats opening the prompt every time something's off.",
+      "**Move up a mode only when the drafts stop surprising you.** Shadow first, then approve. Auto can wait. Mine still does."
+    ]
+  }
+}

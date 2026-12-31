@@ -51,68 +51,72 @@ export const SmartHeader = memo(function SmartHeader({
 
   const navItems = useMemo(
     () => [
-      { href: `/${lng}`, label: navLabels.home, icon: "🏠", ariaLabel: "Navigate to home page" },
-      { href: `/${lng}/resume`, label: navLabels.resume, icon: "📄", ariaLabel: "View my resume and experience" },
-      { href: `/${lng}/portfolio`, label: navLabels.portfolio, icon: "💼", ariaLabel: "Browse my portfolio projects" },
-      { href: `/${lng}/blog`, label: navLabels.blog, icon: "📝", ariaLabel: "Read my blog posts" },
-      { href: `/${lng}/contact`, label: navLabels.contact, icon: "📧", ariaLabel: "Get in touch with me" },
+      { href: `/${lng}`, label: navLabels.home, ariaLabel: "Navigate to home page" },
+      { href: `/${lng}/resume`, label: navLabels.resume, ariaLabel: "View my resume and experience" },
+      { href: `/${lng}/portfolio`, label: navLabels.portfolio, ariaLabel: "Browse my portfolio projects" },
+      { href: `/${lng}/blog`, label: navLabels.blog, ariaLabel: "Read my blog posts" },
+      { href: `/${lng}/contact`, label: navLabels.contact, ariaLabel: "Get in touch with me" },
     ],
     [lng, navLabels]
   );
 
+  // A floating glass bar: the wordmark on the left, the five destinations in
+  // a pill in the middle (desktop only; phones get the bottom dock), and the
+  // language and theme switches on the right.
   return (
     <header
-      className={`sticky top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm header-shadow smart-bar-transition ${
+      className={`sticky top-0 left-0 right-0 z-50 px-3 pt-3 md:px-4 smart-bar-transition ${
         isHidden ? "header-hidden" : ""
       }`}
       role="banner"
     >
       <nav
-        className="max-w-6xl mx-auto px-4 py-3"
+        className="max-w-6xl mx-auto flex items-center justify-between gap-3 rounded-2xl border border-glass-border bg-glass-bg px-3 py-2 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.5)] backdrop-blur-xl"
         role="navigation"
         aria-label="Main navigation"
       >
-        <div className="flex items-center justify-between">
-          <div className="hidden md:flex items-center gap-1 bg-accent rounded-xl p-3 border border-border shadow-sm">
-            {navItems.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  prefetch={true}
-                  className={`group flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150 relative overflow-hidden text-foreground ${
-                    isActive ? "bg-[var(--nav-active-bg)] shadow-sm" : "hover:bg-[var(--nav-hover-bg)]"
-                  }`}
-                  aria-label={item.ariaLabel}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  <span className="text-lg group-hover:scale-110 transition-transform duration-150">
-                    {item.icon}
-                  </span>
-                  <span className={isActive ? "text-[var(--nav-active-text)]" : ""}>
-                    {item.label}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
+        <Link
+          href={`/${lng}`}
+          prefetch={true}
+          className="group flex min-h-11 items-center gap-2 rounded-xl px-2 font-mono text-base font-semibold tracking-tight text-foreground"
+          aria-label="Mustofa Amami - Home"
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-sm text-background transition-transform duration-200 group-hover:-rotate-6"
+          >
+            ma
+          </span>
+          <span aria-hidden="true" className="hidden sm:inline">
+            amam<span className="text-signal">.</span>
+          </span>
+        </Link>
 
-          <div className="md:hidden">
-            <Link
-              href={`/${lng}`}
-              prefetch={true}
-              className="group flex items-center justify-center w-12 h-12 bg-gradient-to-br from-secondary to-warning rounded-xl text-secondary-foreground font-bold text-lg hover:shadow-lg transition-all duration-150 active:scale-95"
-              aria-label="Mustofa Amami - Home"
-            >
-              <span className="group-hover:scale-110 transition-transform duration-150">MA</span>
-            </Link>
-          </div>
+        <div className="hidden md:flex items-center gap-1 rounded-xl p-1">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={true}
+                className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150 ${
+                  isActive
+                    ? "bg-[var(--nav-active-bg)] text-[var(--nav-active-text)]"
+                    : "text-text-secondary hover:bg-[var(--nav-hover-bg)] hover:text-foreground"
+                }`}
+                aria-label={item.ariaLabel}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
 
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher lng={lng} />
-            <ThemeSwitcher />
-          </div>
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher lng={lng} />
+          <ThemeSwitcher />
         </div>
       </nav>
     </header>

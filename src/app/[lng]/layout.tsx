@@ -6,6 +6,7 @@ import { SmartHeader } from "@/app/components/SmartHeader";
 import { SmartFooter } from "@/app/components/SmartFooter";
 import { Footer } from "@/app/components/Footer";
 import { StructuredData } from "@/app/components/StructuredData";
+import { PointerGlow } from "@/app/components/PointerGlow";
 import { usingTranslation } from "@/app/i18n";
 import { BASE_OPEN_GRAPH } from "@/lib/page-metadata";
 import { Analytics } from "@vercel/analytics/react";
@@ -22,8 +23,8 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#8b4513" },
-    { media: "(prefers-color-scheme: dark)", color: "#8b4513" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#08090d" },
   ],
 };
 
@@ -147,20 +148,24 @@ export default async function RootLayout({
         {/* Skip to main content for accessibility */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 bg-button-cta-bg text-white px-4 py-2 rounded-md font-medium"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[70] bg-button-cta-bg text-primary-foreground px-4 py-2 rounded-md font-medium"
         >
           Skip to main content
         </a>
 
         <Providers>
           <StructuredData lng={lng} />
+          {/* Reading progress along the top edge, driven by the root scroll
+              timeline in CSS. Decorative, so hidden from assistive tech. */}
+          <div aria-hidden="true" className="scroll-progress" />
+          <PointerGlow />
           <Analytics />
           <SpeedInsights />
           <div className="flex flex-col min-h-svh">
             <SmartHeader lng={lng} navLabels={navLabels} />
             <main
               id="main-content"
-              className="flex-1 pb-24 md:pb-16"
+              className="flex-1 pb-28 md:pb-16"
               role="main"
             >
               {children}

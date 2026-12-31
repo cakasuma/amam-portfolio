@@ -27,14 +27,14 @@ export function LanguageSwitcher({ lng }: { lng: string }) {
     <div className="relative" ref={dropdownRef}>
       <button
         type="button"
-        className={`border-runner relative p-3 rounded-lg bg-accent border border-border hover:bg-background transition-colors duration-150 flex items-center gap-2 cursor-pointer active:scale-95 ${
+        className={`relative h-11 px-3 rounded-xl bg-accent border border-border hover:border-secondary transition-colors duration-150 flex items-center gap-1.5 cursor-pointer active:scale-95 ${
           isOpen ? "active" : ""
         }`}
         onClick={() => setIsOpen((v) => !v)}
         aria-label="Switch language"
         aria-expanded={isOpen}
       >
-        <span className="relative z-10 text-sm text-foreground font-medium">
+        <span className="relative z-10 font-mono text-sm text-foreground font-medium">
           {lng.toUpperCase()}
         </span>
         <FiChevronDown
@@ -46,7 +46,7 @@ export function LanguageSwitcher({ lng }: { lng: string }) {
 
       {isOpen && (
         <div
-          className="anim-fade-up absolute top-full right-0 mt-2 bg-background/95 backdrop-blur-md border border-border rounded-lg overflow-hidden min-w-[56px] z-[9999] shadow-lg"
+          className="anim-fade-up absolute top-full right-0 mt-2 bg-card border border-border rounded-xl overflow-hidden min-w-[64px] z-[9999] shadow-lg"
           style={{ animationDuration: "150ms" }}
         >
           {languages
@@ -56,7 +56,7 @@ export function LanguageSwitcher({ lng }: { lng: string }) {
                 key={l}
                 href={`/${l}`}
                 prefetch={true}
-                className="block px-4 py-3 text-sm text-foreground hover:bg-accent transition-colors duration-150"
+                className="block px-4 py-3 font-mono text-sm text-foreground hover:bg-accent transition-colors duration-150"
                 onClick={() => setIsOpen(false)}
               >
                 {l.toUpperCase()}

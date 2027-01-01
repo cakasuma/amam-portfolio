@@ -20,22 +20,24 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
+    // Focus rings read `--ring`, so they follow the theme instead of carrying
+    // a hardcoded brand colour.
     const variants = {
       primary:
-        "bg-button-bg text-button-text hover:bg-button-bg-hover border-2 border-transparent focus:border-button-bg focus:shadow-[0_0_0_3px_rgba(139,69,19,0.3)]",
+        "bg-button-bg text-button-text hover:bg-button-bg-hover border-2 border-transparent focus-visible:shadow-[0_0_0_3px_var(--ring)]",
       secondary:
-        "bg-secondary text-secondary-foreground hover:bg-secondary/90 border-2 border-transparent focus:border-secondary focus:shadow-[0_0_0_3px_rgba(139,115,85,0.3)]",
-      cta: "bg-button-cta-bg text-foreground hover:bg-button-cta-hover border-2 border-transparent focus:border-button-cta-bg focus:shadow-[0_0_0_3px_rgba(37,99,235,0.3)]",
+        "bg-secondary text-secondary-foreground hover:bg-secondary/90 border-2 border-transparent focus-visible:shadow-[0_0_0_3px_var(--ring)]",
+      cta: "bg-button-cta-bg text-primary-foreground hover:bg-button-cta-hover border-2 border-transparent shadow-[0_10px_30px_-12px_var(--primary)] hover:-translate-y-0.5 focus-visible:shadow-[0_0_0_3px_var(--ring)]",
       outline:
-        "border-2 border-border bg-transparent text-foreground hover:bg-accent hover:border-foreground focus:border-foreground focus:shadow-[0_0_0_3px_rgba(139,115,85,0.3)]",
+        "border-2 border-border bg-transparent text-foreground hover:bg-accent hover:border-secondary focus-visible:shadow-[0_0_0_3px_var(--ring)]",
       ghost:
-        "bg-transparent text-foreground hover:bg-accent border-2 border-transparent focus:border-border focus:shadow-[0_0_0_3px_rgba(139,115,85,0.3)]",
+        "bg-transparent text-foreground hover:bg-accent border-2 border-transparent focus-visible:shadow-[0_0_0_3px_var(--ring)]",
     };
 
     const sizes = {
       sm: "px-3 py-1.5 text-sm",
       md: "px-4 py-2 text-base",
-      lg: "px-6 py-3 text-lg",
+      lg: "px-7 py-3 text-base md:text-lg",
     };
 
     return (
@@ -43,7 +45,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         className={
           cn(
-            "cursor-pointer inline-flex items-center justify-center rounded-lg font-semibold transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-95",
+            "cursor-pointer inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-95",
             variants[variant],
             sizes[size],
             className

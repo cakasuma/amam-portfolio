@@ -8,18 +8,27 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 const Card = forwardRef<HTMLDivElement, CardProps>(
   ({ className, hover = true, glass = false, children, ...props }, ref) => {
+    // `glow-card` + `data-glow` opt the card into the pointer spotlight (see
+    // `PointerGlow` and `globals.css`). It is lighting, not motion, and on
+    // touch screens only the border highlight remains.
     const cardClasses = cn(
-      "rounded-xl border border-border transition-all duration-300",
+      "rounded-2xl border border-border transition-[border-color,box-shadow,translate] duration-300",
       glass
-        ? "bg-glass-bg backdrop-blur-sm border-glass-border"
+        ? "bg-glass-bg backdrop-blur-md border-glass-border"
         : "bg-card text-card-foreground",
-      hover && "hover:shadow-lg hover:border-foreground",
+      hover &&
+        "glow-card hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]",
       "p-6",
       className
     );
 
     return (
-      <div ref={ref} className={cardClasses} {...props}>
+      <div
+        ref={ref}
+        className={cardClasses}
+        data-glow={hover ? "" : undefined}
+        {...props}
+      >
         {children}
       </div>
     );

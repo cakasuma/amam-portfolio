@@ -13,11 +13,12 @@ import type { CSSProperties } from "react";
  * alpha that sat quietly over the beige ground read as a bright smudge over
  * near-black — in dark mode `--secondary` is a light tan.
  *
- * One warm field is back, but only where it was ever right. Its opacity is
- * `--backdrop-warmth`, which the palette blocks set to 0.1 in light and 0 in
- * dark, so the theme decides rather than the component. It is also what gives
- * the backdrop a second plane again: one layer cannot show parallax against
- * itself.
+ * With the "ink & signal" palette the fields are back in both themes: an
+ * indigo wash top-left and a lime one top-right, each on its own plane so they
+ * drift at different depths. Their opacity is `--backdrop-warmth` (0.1 light,
+ * 0.14 dark), so the theme still decides rather than the component. Over the
+ * ink ground these are cool, saturated hues mixed at low alpha, which read as
+ * light rather than as the smudge the old tan field made.
  *
  * All of the motion lives in `.parallax-plane` in `globals.css`, behind a
  * reduced-motion guard and an `@supports` test. With the animation suppressed
@@ -44,11 +45,10 @@ export function ParallaxBackdrop() {
       />
 
       {/*
-        Light-mode warmth. `--parallax-opacity` has to be set as well as the
-        base `opacity`: the `parallax-depth` keyframes animate opacity toward
-        that variable, so leaving it unset would let the field fade up to 1 in
-        dark mode — precisely the smudge this is scoped to avoid. Setting both
-        to the same token makes the animation a no-op on this axis.
+        Colour fields. `--parallax-opacity` has to be set as well as the base
+        `opacity`: the `parallax-depth` keyframes animate opacity toward that
+        variable, so leaving it unset would let a field fade up to 1. Setting
+        both to the same token makes the animation a no-op on this axis.
       */}
       <div
         className="parallax-plane"
@@ -59,7 +59,20 @@ export function ParallaxBackdrop() {
             "--parallax-opacity": "var(--backdrop-warmth, 0)",
             opacity: "var(--backdrop-warmth, 0)",
             backgroundImage:
-              "radial-gradient(circle at 14% 16%, color-mix(in srgb, var(--secondary) 70%, transparent) 0%, transparent 55%)",
+              "radial-gradient(circle at 12% 14%, color-mix(in srgb, var(--primary) 80%, transparent) 0%, transparent 50%)",
+          } as CSSProperties
+        }
+      />
+      <div
+        className="parallax-plane"
+        style={
+          {
+            "--parallax-y": "-150px",
+            "--parallax-x": "-24px",
+            "--parallax-opacity": "var(--backdrop-warmth, 0)",
+            opacity: "var(--backdrop-warmth, 0)",
+            backgroundImage:
+              "radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--secondary) 70%, transparent) 0%, transparent 42%)",
           } as CSSProperties
         }
       />

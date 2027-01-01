@@ -20,7 +20,7 @@ export default function ThemeSwitcher() {
     return (
       <div
         aria-hidden="true"
-        className="w-12 h-12 bg-accent border border-border rounded-lg"
+        className="w-11 h-11 bg-accent border border-border rounded-xl"
       />
     );
   }
@@ -30,15 +30,15 @@ export default function ThemeSwitcher() {
   return (
     <button
       type="button"
-      className="border-runner relative flex items-center justify-center w-12 h-12 rounded-lg bg-accent border border-border hover:bg-background hover:border-secondary transition-all duration-150 group cursor-pointer active:scale-95"
+      className="relative flex items-center justify-center w-11 h-11 rounded-xl bg-accent border border-border hover:border-secondary transition-all duration-150 group cursor-pointer active:scale-95"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
       title={`Switch to ${isDark ? "light" : "dark"} theme`}
     >
       {isDark ? (
-        <FiSun className="w-5 h-5 text-warning" />
+        <FiSun className="w-5 h-5 text-warning transition-transform duration-300 group-hover:rotate-45" />
       ) : (
-        <FiMoon className="w-5 h-5 text-secondary" />
+        <FiMoon className="w-5 h-5 text-foreground transition-transform duration-300 group-hover:-rotate-12" />
       )}
     </button>
   );

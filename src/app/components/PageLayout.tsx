@@ -82,7 +82,7 @@ export function PageHeader({
   animate = true,
 }: PageHeaderProps) {
   const headingClass = {
-    1: "text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 lg:mb-6",
+    1: "text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground mb-4 lg:mb-6",
     2: "text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 lg:mb-5",
     3: "text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-2 lg:mb-4",
   }[level];
@@ -93,6 +93,12 @@ export function PageHeader({
     <header
       className={`text-center mb-12 lg:mb-16 ${animate ? "anim-fade-up" : ""}`}
     >
+      {/* A short signal-coloured rule: the one repeated mark that ties every
+          page heading to the home page's accent. */}
+      <span
+        aria-hidden="true"
+        className="mx-auto mb-6 block h-1 w-12 rounded-full bg-gradient-to-r from-secondary to-primary"
+      />
       <Heading className={headingClass}>{title}</Heading>
       {subtitle && (
         <p className="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-6">
@@ -189,7 +195,8 @@ export function Section({
 interface HeroSectionProps {
   children: ReactNode;
   className?: string;
-  background?: "gradient" | "solid";
+  /** `none` leaves the page backdrop visible through the hero. */
+  background?: "gradient" | "solid" | "none";
   animate?: boolean;
   reveal?: boolean;
 }
@@ -206,7 +213,9 @@ export function HeroSection({
       className={`text-center py-4 md:py-8 ${
         background === "gradient"
           ? "bg-gradient-to-br from-background to-background-secondary"
-          : "bg-background"
+          : background === "solid"
+          ? "bg-background"
+          : ""
       } ${className}`}
       ariaLabel="Hero section"
       animate={animate}
@@ -269,9 +278,12 @@ export function CTASection({
   reveal = false,
   revealStart,
 }: CTASectionProps) {
+  // The primary variant is an ink panel lit from above by the two accents,
+  // with a faint grid. It reads the same in both themes because every colour
+  // is a token.
   const bgClass =
     variant === "primary"
-      ? "bg-gradient-to-r from-secondary to-warning text-secondary-foreground"
+      ? "relative overflow-hidden bg-card text-foreground"
       : "bg-accent text-foreground border border-border";
 
   return (
@@ -281,14 +293,34 @@ export function CTASection({
       reveal={reveal}
       revealStart={revealStart}
     >
-      <Card className={`${bgClass} p-8 md:p-12`} hover={false}>
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">{title}</h2>
-        {description && (
-          <p className="text-lg md:text-xl mb-6 opacity-90 max-w-2xl mx-auto">
-            {description}
-          </p>
+      <Card className={`${bgClass} p-8 md:p-14`} hover={false}>
+        {variant === "primary" && (
+          <>
+            <div
+              aria-hidden="true"
+              className="grid-lines pointer-events-none absolute inset-0"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[36rem] max-w-[140%] -translate-x-1/2 rounded-full opacity-60 blur-3xl"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 35% 50%, color-mix(in srgb, var(--secondary) 45%, transparent), transparent 60%), radial-gradient(circle at 65% 50%, color-mix(in srgb, var(--primary) 45%, transparent), transparent 60%)",
+              }}
+            />
+          </>
         )}
-        {children}
+        <div className="relative">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+            {title}
+          </h2>
+          {description && (
+            <p className="text-lg md:text-xl mb-8 text-text-secondary max-w-2xl mx-auto">
+              {description}
+            </p>
+          )}
+          {children}
+        </div>
       </Card>
     </Section>
   );

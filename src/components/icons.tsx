@@ -25,6 +25,15 @@ export {
   FaArrowLeft,
 } from "react-icons/fa";
 
-export { FiSun, FiMoon, FiChevronDown } from "react-icons/fi";
+export {
+  FiSun,
+  FiMoon,
+  FiChevronDown,
+  FiArrowDown,
+  FiArrowUpRight,
+  FiZap,
+  FiTarget,
+  FiMessageSquare,
+} from "react-icons/fi";
 
 export { SiDevdotto } from "react-icons/si";

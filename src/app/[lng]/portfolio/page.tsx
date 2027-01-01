@@ -185,7 +185,7 @@ export default async function Portfolio({ params }: PortfolioProps) {
                   {app.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm border border-secondary/20 font-medium hover:bg-secondary/20 transition-colors duration-200"
+                      className="px-3 py-1 bg-secondary/10 text-signal rounded-full text-sm border border-secondary/20 font-medium hover:bg-secondary/20 transition-colors duration-200"
                     >
                       {tech}
                     </span>
@@ -374,7 +374,7 @@ export default async function Portfolio({ params }: PortfolioProps) {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm border border-secondary/20 font-medium hover:bg-secondary/20 transition-colors duration-200"
+                      className="px-3 py-1 bg-secondary/10 text-signal rounded-full text-sm border border-secondary/20 font-medium hover:bg-secondary/20 transition-colors duration-200"
                     >
                       {tech}
                     </span>

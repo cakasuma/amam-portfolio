@@ -167,7 +167,7 @@ export default async function Resume({ params }: ResumeProps) {
                     {group.items.map((skill) => (
                       <span
                         key={skill}
-                        className="px-3 py-1.5 bg-secondary/10 text-secondary rounded-full text-sm border border-secondary/20 font-medium transition-all duration-300 hover:bg-secondary/20 hover:border-secondary/40"
+                        className="px-3 py-1.5 bg-secondary/10 text-signal rounded-full text-sm border border-secondary/20 font-medium transition-all duration-300 hover:bg-secondary/20 hover:border-secondary/40"
                       >
                         {skill}
                       </span>

@@ -3,7 +3,19 @@ import { localizedPageMetadata } from "@/lib/page-metadata";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FaLinkedin, FaGithub, FaTwitter, FaWhatsapp } from "@/components/icons";
+import {
+  FaLinkedin,
+  FaGithub,
+  FaTwitter,
+  FaWhatsapp,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FiArrowDown,
+  FiArrowUpRight,
+  FiZap,
+  FiTarget,
+  FiMessageSquare,
+} from "@/components/icons";
 import PageLayout, {
   AnimatedCard,
   Section,
@@ -11,7 +23,7 @@ import PageLayout, {
   ContentGrid,
   CTASection,
 } from "@/app/components/PageLayout";
-import { Button } from "@/components/ui";
+import { Button, Card } from "@/components/ui";
 import { usingTranslation } from "@/app/i18n";
 
 interface HomeProps {
@@ -31,7 +43,7 @@ export default async function Home({ params }: HomeProps) {
 
   const contactInfo = [
     {
-      icon: "📧",
+      icon: <FaEnvelope className="text-signal" aria-hidden="true" />,
       text: t("email") || "amammustofa@gmail.com",
       label: t("contact-info.email-label") || "Email",
       href: "mailto:amammustofa@gmail.com",
@@ -47,7 +59,7 @@ export default async function Home({ params }: HomeProps) {
       href: "https://wa.me/60108444970",
     },
     {
-      icon: "📍",
+      icon: <FaMapMarkerAlt className="text-signal" aria-hidden="true" />,
       text: t("location") || "Kuala Lumpur, Malaysia",
       label: t("contact-info.location-label") || "Location",
       href: "https://maps.google.com/?q=Kuala+Lumpur,+Malaysia",
@@ -59,22 +71,16 @@ export default async function Home({ params }: HomeProps) {
       href: "https://www.linkedin.com/in/mustofa-ghaleb-amami?originalSubdomain=my",
       icon: FaLinkedin,
       label: "LinkedIn",
-      color: "from-blue-600 to-blue-700",
-      hoverColor: "from-blue-500 to-blue-600",
     },
     {
       href: "https://github.com/cakasuma",
       icon: FaGithub,
       label: "GitHub",
-      color: "bg-github border-2 border-github",
-      hoverColor: "bg-github-hover border-github-hover",
     },
     {
       href: "https://x.com/cakasuma",
       icon: FaTwitter,
       label: "X",
-      color: "from-sky-500 to-sky-600",
-      hoverColor: "from-sky-400 to-sky-500",
     },
   ];
 
@@ -93,7 +99,6 @@ export default async function Home({ params }: HomeProps) {
   const exploreLinks = [
     {
       href: `/${lng}/resume`,
-      icon: "\u{1F4C4}",
       title: t("explore.resume-title") || "Résumé",
       description:
         t("explore.resume-description") ||
@@ -101,7 +106,6 @@ export default async function Home({ params }: HomeProps) {
     },
     {
       href: `/${lng}/portfolio`,
-      icon: "\u{1F4BC}",
       title: t("explore.portfolio-title") || "Portfolio",
       description:
         t("explore.portfolio-description") ||
@@ -109,7 +113,6 @@ export default async function Home({ params }: HomeProps) {
     },
     {
       href: `/${lng}/blog`,
-      icon: "\u{1F4DD}",
       title: t("explore.blog-title") || "Blog",
       description:
         t("explore.blog-description") ||
@@ -119,34 +122,50 @@ export default async function Home({ params }: HomeProps) {
 
   return (
     <PageLayout>
-      <HeroSection animate={false}>
+      <HeroSection animate={false} background="none">
         {/*
           The hero is sized to the usable viewport — the space below the sticky
-          header and above the mobile nav — with the identity centred in it and
-          the scroll cue at its foot. That is the point: the fold lands on a
-          section boundary instead of slicing whatever happened to be there,
-          and the cue is on the first screen rather than 400px below it.
+          header and above the mobile dock — with the identity in it and the
+          scroll cue at its foot, so the fold lands on a section boundary. The
+          `14rem` / `15rem` allowances are the real chrome: header + dock + page
+          padding on small screens, header + padding on large.
 
-          Measured before this: the hero wanted 1054-1134px against 573-771px
-          of usable height, overrunning on every phone AND on a 1440x900
-          desktop, because it carried the bio and the contact details as well
-          as the identity. Those moved to #intro, directly below. The `14rem` /
-          `15rem` allowances are the real chrome: 72px header + 89px mobile nav
-          + 64px page padding on small screens, 94px header + 128px padding on
-          large.
-
-          Within the hero, each `hero-plane` lags the scroll by its own
-          `--parallax-y` over the first viewport of scrolling, so the hero
-          gently compresses as it leaves rather than sliding away as one flat
-          sheet. Only the decorative glow animates opacity — copy the visitor
-          may still be reading is displaced, never faded. All of it is
-          suppressed for `prefers-reduced-motion: reduce` and for browsers
-          without scroll timelines; see `globals.css`.
+          It carries only the identity: portrait, name and role. What makes it
+          feel alive is decoration layered on top, all of it CSS:
+          - a spotlight that follows a fine pointer (`data-glow`, fed by
+            `PointerGlow`), resting top-centre on touch screens;
+          - a slow accent sweep across the name, a blinking caret after the
+            role, and a rotating ring and orbit around the portrait;
+          - the existing `hero-plane` scroll parallax.
+          Every one of them is suppressed for `prefers-reduced-motion: reduce`
+          and is `aria-hidden`; see `globals.css`.
         */}
-        <div className="flex flex-col min-h-[calc(100svh-14rem)] lg:min-h-[calc(100svh-15rem)]">
-          <div className="flex flex-1 flex-col justify-center">
+        <div
+          data-glow=""
+          className="relative flex flex-col min-h-[calc(100svh-14rem)] lg:min-h-[calc(100svh-15rem)]"
+        >
+          <div aria-hidden="true" className="hero-spotlight" />
+
+          <div className="relative flex flex-1 flex-col-reverse items-center justify-center gap-8 lg:grid lg:grid-cols-[1.25fr_1fr] lg:gap-12">
             <div
-              className="hero-plane relative w-48 h-48 sm:w-52 sm:h-52 lg:w-60 lg:h-60 mx-auto mb-6 lg:mb-8"
+              className="hero-plane text-center lg:text-left"
+              style={{ "--parallax-y": "22px" } as CSSProperties}
+            >
+              <h1 className="hero-name text-[2.75rem] leading-[0.95] sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tighter mb-5">
+                {t("name") || "Mustofa Amami"}
+              </h1>
+
+              <p className="font-mono text-base sm:text-lg lg:text-xl text-text-secondary max-w-xl mx-auto lg:mx-0">
+                <span aria-hidden="true" className="text-signal mr-2">
+                  &gt;_
+                </span>
+                {t("role") || "Full-Stack Developer & UI/UX Enthusiast"}
+                <span aria-hidden="true" className="caret" />
+              </p>
+            </div>
+
+            <div
+              className="hero-plane relative w-40 h-40 sm:w-52 sm:h-52 lg:w-72 lg:h-72 mx-auto"
               style={
                 {
                   "--parallax-y": "40px",
@@ -154,87 +173,69 @@ export default async function Home({ params }: HomeProps) {
                 } as CSSProperties
               }
             >
-              {/* Furthest plane: a glow that blooms and drifts out from behind
-                the portrait, giving the photo something to have depth against.
-                It sits inside the portrait's plane, so these values compose on
-                top of the parent's — 32px here lands at 72px of total lag. */}
+              {/* Furthest plane: a bloom behind the portrait. */}
               <div
                 aria-hidden="true"
-                className="hero-plane pointer-events-none absolute -inset-10 rounded-full"
+                className="hero-plane pointer-events-none absolute -inset-12 rounded-full"
                 style={
                   {
                     "--parallax-y": "32px",
                     "--parallax-scale": "1.12",
                     "--parallax-opacity": "0.4",
                     backgroundImage:
-                      "radial-gradient(circle, color-mix(in srgb, var(--secondary) 26%, transparent) 0%, transparent 68%)",
+                      "radial-gradient(circle, color-mix(in srgb, var(--primary) 30%, transparent) 0%, transparent 68%)",
                   } as CSSProperties
                 }
               />
+              <div aria-hidden="true" className="portrait-orbit" />
+              <div aria-hidden="true" className="portrait-ring" />
               <div className="relative w-full h-full">
                 <Image
                   src="/image-amam.png"
                   alt="Mustofa Amami - Full-Stack Developer Portrait"
-                  width={240}
-                  height={240}
+                  width={288}
+                  height={288}
                   priority
                   fetchPriority="high"
-                  sizes="(max-width: 640px) 192px, (max-width: 1024px) 208px, 240px"
-                  className="rounded-full border-4 border-secondary object-cover shadow-lg w-full h-full"
+                  sizes="(max-width: 640px) 160px, (max-width: 1024px) 208px, 288px"
+                  className="rounded-full object-cover w-full h-full ring-4 ring-background shadow-2xl"
                   style={{ objectPosition: "center 15%" }}
                 />
                 <span
-                  className="absolute bottom-4 right-5 lg:right-7 w-7 h-7 bg-success rounded-full border-4 border-background shadow-lg animate-pulse"
+                  className="absolute bottom-3 right-4 lg:bottom-6 lg:right-8 flex h-6 w-6 items-center justify-center rounded-full bg-background shadow-lg"
                   title="Available for projects"
-                />
+                >
+                  <span className="status-dot" />
+                </span>
               </div>
-            </div>
-
-            <div
-              className="hero-plane"
-              style={{ "--parallax-y": "22px" } as CSSProperties}
-            >
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4">
-                {t("name") || "Mustofa Amami"}
-              </h1>
-
-              <p className="text-xl lg:text-2xl text-text-secondary max-w-2xl mx-auto">
-                {t("role") || "Full-Stack Developer & UI/UX Enthusiast"}
-              </p>
             </div>
           </div>
 
           {/*
             A real anchor, not a decorative flourish: operable, present in the
             accessibility tree, and working under reduced motion and without
-            scroll-timeline support. The bob is decoration on top of a link
-            that works without it.
+            scroll-timeline support. The bob is decoration on top of it.
           */}
           <a
             href="#intro"
-            className="group mx-auto mt-8 inline-flex min-h-11 flex-col items-center gap-2 rounded-full px-6 py-3 text-text-muted transition-colors duration-200 hover:text-foreground hover:bg-card/60"
+            className="relative group mx-auto mt-8 inline-flex min-h-11 items-center gap-3 rounded-full border border-border bg-card/60 px-5 py-2.5 text-text-secondary backdrop-blur transition-colors duration-200 hover:text-foreground hover:border-secondary"
           >
-            <span className="text-base lg:text-sm font-medium tracking-wide">
+            <span className="text-sm font-medium tracking-wide">
               {t("scroll-cue") || "Scroll to read on"}
             </span>
-            <span
-              aria-hidden="true"
-              className="scroll-cue-arrow text-2xl lg:text-xl leading-none"
-            >
-              ↓
+            <span aria-hidden="true" className="scroll-cue-arrow leading-none">
+              <FiArrowDown className="h-4 w-4" />
             </span>
           </a>
         </div>
       </HeroSection>
 
-      {/* What the hero used to carry. First thing below the fold, so the cue
-          has somewhere real to land — and the payoff for scrolling, so it gets
-          depth of its own: the block lags as it crosses the viewport while its
-          three parts rise in sequence. The lag is on the wrapper and the rises
-          are on the children, because two animations on one element would both
-          be driving `transform` and the later would simply win. */}
+      {/* What the hero used to carry: the payoff for scrolling. The block lags
+          as it crosses the viewport while its three parts rise in sequence. The
+          lag is on the wrapper and the rises are on the children, because two
+          animations on one element would both drive `transform`. */}
       <Section
-        className="mb-12"
+        className="mb-16 lg:mb-24"
         id="intro"
         ariaLabel="Introduction"
         animate={false}
@@ -243,16 +244,13 @@ export default async function Home({ params }: HomeProps) {
           className="parallax-drift"
           style={{ "--parallax-y": "26px" } as CSSProperties}
         >
-          <p className="reveal-on-scroll text-base lg:text-lg text-text-muted mb-8 lg:mb-10 max-w-2xl mx-auto text-center leading-relaxed">
+          <p className="reveal-on-scroll text-lg lg:text-2xl text-text-secondary mb-10 max-w-3xl mx-auto text-center leading-relaxed lg:leading-relaxed">
             {t("hero-description") ||
-              "Passionate about creating beautiful, functional web experiences with modern technologies. Based in Jakarta, Indonesia."}
+              "Passionate about creating beautiful, functional web experiences with modern technologies."}
           </p>
 
-          {/* No `hero-plane` here any more: that timeline is ranged to the first
-            viewport of scrolling, so below the fold it would only hold a dead
-            10px offset. */}
           <div
-            className="reveal-on-scroll flex flex-wrap justify-center gap-4 mb-8 lg:mb-12"
+            className="reveal-on-scroll flex flex-wrap justify-center gap-3 mb-8"
             style={{ "--reveal-start": "20%" } as CSSProperties}
           >
             {contactInfo.map((item) => (
@@ -263,12 +261,13 @@ export default async function Home({ params }: HomeProps) {
                 rel={
                   item.label === "Location" ? "noopener noreferrer" : undefined
                 }
-                className="group flex items-center gap-3 bg-card border border-border rounded-full px-6 py-3 hover:shadow-lg hover:border-secondary transition-all duration-200 cursor-pointer border-runner active:scale-95"
+                data-glow=""
+                className="glow-card group flex min-h-11 items-center gap-3 rounded-full border border-border bg-card px-5 py-2.5 transition-[border-color,translate] duration-200 hover:-translate-y-0.5 active:scale-95"
               >
-                <span className="flex items-center justify-center text-2xl leading-none group-hover:scale-110 transition-transform duration-200">
+                <span className="flex items-center justify-center text-lg leading-none">
                   {item.icon}
                 </span>
-                <span className="text-text-muted text-sm font-medium group-hover:text-foreground transition-colors duration-200">
+                <span className="text-sm font-medium text-text-secondary group-hover:text-foreground transition-colors duration-200">
                   {item.text}
                 </span>
               </a>
@@ -276,7 +275,7 @@ export default async function Home({ params }: HomeProps) {
           </div>
 
           <div
-            className="reveal-on-scroll flex justify-center gap-6"
+            className="reveal-on-scroll flex justify-center gap-3"
             style={{ "--reveal-start": "32%" } as CSSProperties}
           >
             {socialLinks.map((social) => (
@@ -285,47 +284,35 @@ export default async function Home({ params }: HomeProps) {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group relative w-14 h-14 ${
-                  social.label === "GitHub"
-                    ? social.color
-                    : `bg-gradient-to-br ${social.color}`
-                } rounded-xl flex items-center justify-center hover:shadow-lg transition-all duration-200 overflow-hidden active:scale-95`}
+                data-glow=""
+                className="glow-card group flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-[border-color,translate] duration-200 hover:-translate-y-1 active:scale-95"
                 aria-label={`Visit my ${social.label} profile`}
               >
-                {social.label !== "GitHub" && (
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${social.hoverColor} opacity-0 group-hover:opacity-100 transition-opacity duration-200`}
-                  />
-                )}
-                {social.label === "GitHub" && (
-                  <div
-                    className={`absolute inset-0 ${social.hoverColor} opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-xl`}
-                  />
-                )}
-                <social.icon
-                  className={`${
-                    social.label === "GitHub" ? "text-foreground" : "text-white"
-                  } text-xl relative z-10 group-hover:scale-110 transition-transform duration-200`}
-                />
+                <social.icon className="text-xl transition-transform duration-200 group-hover:scale-110" />
               </a>
             ))}
           </div>
         </div>
       </Section>
 
-      <ContentGrid columns={2} className="mb-12" id="about">
-        <AnimatedCard direction="left" reveal>
-          <header className="mb-6">
-            <h2 className="text-2xl lg:text-3xl font-bold text-foreground mb-4 flex items-center gap-3">
-              <span className="text-secondary text-3xl">⚡</span>
+      <ContentGrid columns={2} className="mb-16 lg:mb-24" id="about">
+        <AnimatedCard direction="left" reveal className="p-8">
+          <header className="mb-5">
+            <h2 className="text-2xl lg:text-3xl font-bold text-foreground flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-secondary-foreground"
+              >
+                <FiZap className="h-5 w-5" />
+              </span>
               {t("about.title") || "About Me"}
             </h2>
           </header>
           <p className="text-text-secondary leading-relaxed mb-4">
             {t("about.content") ||
-              "I'm a passionate full-stack developer with expertise in modern web technologies. I love creating seamless user experiences and robust backend systems."}
+              "I'm a passionate full-stack developer with expertise in modern web technologies."}
           </p>
-          <p className="text-text-muted text-sm">
+          <p className="text-text-muted text-sm leading-relaxed">
             {t("about.learning") ||
               "Continuously learning and staying up-to-date with the latest industry trends and best practices."}
           </p>
@@ -333,80 +320,107 @@ export default async function Home({ params }: HomeProps) {
 
         {/* Staggered a little behind its neighbour so the pair reads as two
             beats rather than one. */}
-        <AnimatedCard direction="right" reveal revealStart={25}>
-          <header className="mb-6">
-            <h2 className="text-2xl lg:text-3xl font-bold text-foreground mb-4 flex items-center gap-3">
-              <span className="text-warning text-3xl">🎯</span>
+        <AnimatedCard direction="right" reveal revealStart={25} className="p-8">
+          <header className="mb-5">
+            <h2 className="text-2xl lg:text-3xl font-bold text-foreground flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+              >
+                <FiTarget className="h-5 w-5" />
+              </span>
               {t("what-i-do.title") || "What I Do"}
             </h2>
           </header>
           <p className="text-text-secondary leading-relaxed mb-6">
             {t("what-i-do.content") ||
-              "I specialize in building full-stack web applications using cutting-edge technologies and following industry best practices."}
+              "I specialize in building full-stack web applications using cutting-edge technologies."}
           </p>
-          <div className="flex flex-wrap gap-2">
-            {skills.map((skill) => (
-              <span
-                key={skill}
-                className="px-3 py-2 bg-accent text-foreground text-sm rounded-lg border border-border transition-all duration-200 hover:border-foreground active:scale-95"
-              >
-                {skill}
-              </span>
-            ))}
+          {/* The first track is the real list; the second is a hidden copy
+              that makes the loop seamless, and only exists while motion is
+              allowed. Hover or focus pauses it. */}
+          <div className="marquee -mx-2">
+            <ul className="marquee-track" aria-label="Skills">
+              {skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="whitespace-nowrap rounded-full border border-border bg-accent px-3 py-1.5 font-mono text-xs text-foreground"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+            <ul className="marquee-track marquee-copy" aria-hidden="true">
+              {skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="whitespace-nowrap rounded-full border border-border bg-accent px-3 py-1.5 font-mono text-xs text-foreground"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </div>
         </AnimatedCard>
       </ContentGrid>
 
       <Section
-        className="mb-12"
+        className="mb-16 lg:mb-24"
         id="testimonials"
         ariaLabel="Client testimonials"
         reveal
       >
-        <AnimatedCard animate={false}>
-          <header className="text-center mb-8">
-            <h2 className="text-2xl lg:text-3xl font-bold text-foreground mb-4 flex items-center justify-center gap-3">
-              <span className="text-info text-3xl">💬</span>
-              {t("testimonials.title") || "What Clients Say"}
-            </h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              {t("testimonials.trusted") ||
-                "Trusted by clients and colleagues for delivering high-quality work and exceptional results."}
-            </p>
-          </header>
+        <header className="text-center mb-10">
+          <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4 flex items-center justify-center gap-3">
+            <FiMessageSquare aria-hidden="true" className="h-7 w-7 text-signal" />
+            {t("testimonials.title") || "What Clients Say"}
+          </h2>
+          <p className="text-text-secondary max-w-2xl mx-auto">
+            {t("testimonials.trusted") ||
+              "Trusted by clients and colleagues for delivering high-quality work and exceptional results."}
+          </p>
+        </header>
 
-          <ContentGrid columns={2} gap="md">
-            <blockquote className="border-l-4 border-secondary pl-6 bg-accent/50 p-6 rounded-r-lg">
-              <p className="text-text-secondary italic mb-4 leading-relaxed">
-                &ldquo;
-                {t("testimonials.quote1") ||
-                  "Mustofa is an exceptional developer who consistently delivers high-quality work. His attention to detail and problem-solving skills are outstanding."}
+        <ContentGrid columns={2} gap="md">
+          {[
+            {
+              quote: t("testimonials.quote1"),
+              author: t("testimonials.author1"),
+            },
+            {
+              quote: t("testimonials.quote2"),
+              author: t("testimonials.author2"),
+            },
+          ].map((item) => (
+            <Card key={item.author} className="relative p-8">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-6 top-2 font-serif text-8xl leading-none text-secondary/25"
+              >
                 &rdquo;
-              </p>
-              <cite className="text-secondary font-semibold text-sm">
-                -{" "}
-                {t("testimonials.author1") || "Sarah Johnson, Project Manager"}
-              </cite>
-            </blockquote>
-
-            <blockquote className="border-l-4 border-warning pl-6 bg-accent/50 p-6 rounded-r-lg">
-              <p className="text-text-secondary italic mb-4 leading-relaxed">
-                &ldquo;
-                {t("testimonials.quote2") ||
-                  "Working with Mustofa was a pleasure. He's professional, reliable, and his technical expertise helped bring our vision to life."}
-                &rdquo;
-              </p>
-              <cite className="text-secondary font-semibold text-sm">
-                - {t("testimonials.author2") || "Alex Chen, Startup Founder"}
-              </cite>
-            </blockquote>
-          </ContentGrid>
-        </AnimatedCard>
+              </span>
+              <blockquote className="relative">
+                <p className="text-text-secondary leading-relaxed mb-6">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+                <footer className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="h-px w-8 bg-secondary"
+                  />
+                  <cite className="not-italic text-sm font-semibold text-foreground">
+                    {item.author}
+                  </cite>
+                </footer>
+              </blockquote>
+            </Card>
+          ))}
+        </ContentGrid>
       </Section>
 
-      <Section className="mb-12" ariaLabel="Keep exploring" reveal>
-        <header className="text-center mb-8">
-          <h2 className="text-2xl lg:text-3xl font-bold text-foreground mb-3">
+      <Section className="mb-16 lg:mb-24" ariaLabel="Keep exploring" reveal>
+        <header className="text-center mb-10">
+          <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-3">
             {t("explore.title") || "Keep exploring"}
           </h2>
           <p className="text-text-secondary max-w-2xl mx-auto">
@@ -416,23 +430,27 @@ export default async function Home({ params }: HomeProps) {
         </header>
 
         <ContentGrid columns={3} gap="md">
-          {exploreLinks.map((item) => (
+          {exploreLinks.map((item, index) => (
             <Link
               key={item.href}
               href={item.href}
               prefetch={true}
-              className="group flex flex-col gap-2 rounded-xl border border-border bg-card p-6 transition-all duration-200 hover:border-secondary hover:shadow-lg active:scale-[0.99]"
+              data-glow=""
+              className="glow-card group flex flex-col gap-3 rounded-2xl border border-border bg-card p-7 transition-[border-color,translate] duration-200 hover:-translate-y-1 active:scale-[0.99]"
             >
-              <span aria-hidden="true" className="text-2xl">
-                {item.icon}
+              <span
+                aria-hidden="true"
+                className="font-mono text-sm text-text-muted"
+              >
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="flex items-center gap-2 text-lg font-semibold text-foreground">
+              <span className="flex items-center justify-between gap-2 text-xl font-semibold text-foreground">
                 {item.title}
                 <span
                   aria-hidden="true"
-                  className="text-secondary transition-transform duration-200 group-hover:translate-x-1"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-signal transition-colors duration-200 group-hover:bg-secondary group-hover:text-secondary-foreground group-hover:border-secondary"
                 >
-                  →
+                  <FiArrowUpRight className="nudge h-4 w-4" />
                 </span>
               </span>
               <span className="text-sm text-text-muted leading-relaxed">
@@ -447,19 +465,20 @@ export default async function Home({ params }: HomeProps) {
         title={t("cta.title") || "Ready to work together?"}
         description={
           t("cta.description") ||
-          "Let's create something amazing together! I'm always excited to take on new challenges and bring innovative ideas to life."
+          "Let's create something amazing together!"
         }
         variant="primary"
         reveal
       >
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Link href={`/${lng}/contact`} prefetch={true}>
-            <Button variant="cta" size="lg" className="cursor-pointer">
+          <Link href={`/${lng}/contact`} prefetch={true} className="group">
+            <Button variant="cta" size="lg" className="cursor-pointer" tabIndex={-1}>
               {t("cta.get-in-touch") || "Get in Touch"}
+              <FiArrowUpRight aria-hidden="true" className="nudge h-5 w-5" />
             </Button>
           </Link>
           <Link href={`/${lng}/portfolio`} prefetch={true}>
-            <Button variant="outline" size="lg" className="cursor-pointer">
+            <Button variant="outline" size="lg" className="cursor-pointer" tabIndex={-1}>
               {t("cta.view-my-work") || "View My Work"}
             </Button>
           </Link>

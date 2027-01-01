@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { FiBriefcase, FiEdit3, FiFileText, FiHome, FiMail } from "react-icons/fi";
 
 import type { NavLabels } from "./nav-labels";
 
@@ -49,24 +50,26 @@ export const SmartFooter = memo(function SmartFooter({
 
   const navItems = useMemo(
     () => [
-      { href: `/${lng}`, label: navLabels.home, icon: "🏠" },
-      { href: `/${lng}/resume`, label: navLabels.resume, icon: "📄" },
-      { href: `/${lng}/portfolio`, label: navLabels.portfolio, icon: "💼" },
-      { href: `/${lng}/blog`, label: navLabels.blog, icon: "📝" },
-      { href: `/${lng}/contact`, label: navLabels.contact, icon: "📧" },
+      { href: `/${lng}`, label: navLabels.home, Icon: FiHome },
+      { href: `/${lng}/resume`, label: navLabels.resume, Icon: FiFileText },
+      { href: `/${lng}/portfolio`, label: navLabels.portfolio, Icon: FiBriefcase },
+      { href: `/${lng}/blog`, label: navLabels.blog, Icon: FiEdit3 },
+      { href: `/${lng}/contact`, label: navLabels.contact, Icon: FiMail },
     ],
     [lng, navLabels]
   );
 
+  // A floating dock rather than a full-width bar: it leaves the page edges
+  // visible, and the active destination is filled with the accent.
   return (
     <nav
-      className={`fixed bottom-0 left-0 right-0 md:hidden z-50 smart-bar-transition ${
+      className={`fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden z-50 smart-bar-transition ${
         isHidden ? "footer-nav-hidden" : ""
       }`}
       role="navigation"
       aria-label="Mobile navigation"
     >
-      <div className="flex justify-around p-3 bg-background/95 backdrop-blur-sm border-t border-border shadow-sm">
+      <div className="flex justify-between gap-1 rounded-2xl border border-glass-border bg-glass-bg p-1.5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           return (
@@ -74,17 +77,15 @@ export const SmartFooter = memo(function SmartFooter({
               key={item.href}
               href={item.href}
               prefetch={true}
-              className={`group flex flex-col items-center text-sm font-medium transition-colors duration-150 relative overflow-hidden rounded-lg p-2 min-w-[64px] active:scale-95 text-foreground ${
-                isActive ? "bg-[var(--nav-active-bg)] shadow-sm" : ""
+              className={`flex min-h-12 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-medium transition-colors duration-150 active:scale-95 ${
+                isActive
+                  ? "bg-[var(--nav-active-bg)] text-[var(--nav-active-text)]"
+                  : "text-text-secondary"
               }`}
               aria-current={isActive ? "page" : undefined}
             >
-              <span className="text-lg mb-1 group-hover:scale-110 transition-transform duration-150">
-                {item.icon}
-              </span>
-              <span className={`text-xs ${isActive ? "text-[var(--nav-active-text)]" : ""}`}>
-                {item.label}
-              </span>
+              <item.Icon aria-hidden="true" className="h-5 w-5" />
+              <span>{item.label}</span>
             </Link>
           );
         })}
